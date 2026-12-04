@@ -1,0 +1,258 @@
+import { usePageTitle } from "@/lib/usePageTitle";
+import { ArrowRight, Award, BadgeCheck, CheckCircle2, GraduationCap, Heart, Target, BookOpen } from "lucide-react";
+import { Link } from "react-router-dom";
+
+import { Cta } from "@/components/site/Cta";
+import { CourseCard } from "@/components/site/CourseCard";
+import { Photo } from "@/components/site/Photo";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Button } from "@/components/ui/button";
+import { COURSES, FAQS, MISSION_POINTS, PHOTOS, SITE } from "@/data/site";
+
+const missionIcons = [Target, Heart, BookOpen];
+
+export default function Home() {
+  usePageTitle(undefined);
+  return (
+    <>
+      {/* HERO */}
+      <section className="relative bg-muted">
+        <div className="absolute -left-28 top-20 size-80 rounded-full bg-orange/20 blur-3xl" />
+        <div className="relative mx-auto grid min-h-[680px] max-w-7xl items-center gap-12 px-5 py-14 sm:px-8 lg:grid-cols-[1.05fr_.95fr] lg:py-20">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2 rounded-full bg-orange/15 px-3.5 py-2 text-[0.7rem] font-extrabold uppercase tracking-widest text-orange-dark">
+              <span className="size-2 rounded-full bg-orange" />
+              {SITE.holding} vous présente
+            </span>
+            <h1 className="mt-6 text-[2.75rem] font-extrabold leading-[1.05] tracking-[-0.05em] text-navy sm:text-6xl lg:text-[4.1rem]">
+              Apprendre.
+              <br />
+              Se former. <span className="text-orange">Réussir.</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">
+              Formations professionnelles et renforcement de capacité à Lubumbashi : des parcours pratiques,
+              orientés vers les réalités du monde du travail et validés par un brevet de formation certifié.
+            </p>
+            <div className="mt-9 flex flex-col gap-4 sm:flex-row">
+              <Button asChild size="lg" variant="cta">
+                <Link to="/formations">
+                  Découvrir les formations <ArrowRight />
+                </Link>
+              </Button>
+              <Button asChild size="lg" variant="light">
+                <Link to="/inscription">
+                  <BadgeCheck className="text-orange" /> Inscription ouverte
+                </Link>
+              </Button>
+            </div>
+            <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm font-bold text-navy/80">
+              {["Brevet de formation certifié", "Formations pratiques", `Inscription à ${SITE.inscription}`].map((item) => (
+                <li className="flex items-center gap-2" key={item}>
+                  <CheckCircle2 className="size-5 text-orange" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="relative mx-auto w-full max-w-[540px] lg:mr-0">
+            <div className="absolute -right-6 -top-8 size-36 rounded-full border-[24px] border-orange/80" />
+            <Photo
+              alt="Un diplômé en toge, souriant, à la fin de sa formation"
+              className="relative aspect-[4/4.6] rounded-[2.25rem] rounded-br-[7rem] border-[10px] border-white shadow-[0_30px_80px_rgba(10,44,94,0.2)]"
+              id={PHOTOS.graduateHero}
+              priority
+              width={1100}
+            />
+            <div className="absolute -bottom-6 -left-4 flex items-center gap-3 rounded-2xl bg-white p-4 shadow-[0_15px_45px_rgba(10,44,94,0.18)] sm:-left-12">
+              <span className="grid size-12 place-items-center rounded-xl bg-accent text-primary">
+                <Award className="size-6" />
+              </span>
+              <div>
+                <p className="text-lg font-extrabold leading-tight text-navy">Brevet certifié</p>
+                <p className="text-xs font-semibold text-muted-foreground">de formation</p>
+              </div>
+            </div>
+            <div className="absolute -top-2 right-0 rounded-2xl bg-orange p-4 text-white shadow-[0_15px_45px_rgba(247,148,29,0.4)] sm:-right-8">
+              <p className="text-[11px] font-extrabold uppercase tracking-widest text-white/90">Inscription ouverte</p>
+              <p className="text-3xl font-extrabold leading-none">{SITE.inscription}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CHIFFRES */}
+      <section className="border-y bg-white">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x px-5 py-8 sm:px-8 lg:grid-cols-4">
+          {[
+            ["6", "domaines de formation"],
+            ["Certifié", "brevet de formation"],
+            [SITE.inscription, "inscription ouverte"],
+            ["Lubumbashi", "quartier Kalubwe"],
+          ].map(([value, label]) => (
+            <div className="px-4 py-4 text-center lg:py-2" key={label}>
+              <p className="text-2xl font-extrabold tracking-tight text-primary sm:text-3xl">{value}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* FORMATIONS */}
+      <section className="section-space">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div>
+              <p className="section-kicker">Nos formations</p>
+              <h2 className="section-title mt-3">Six domaines pour développer vos compétences</h2>
+              <p className="section-copy mt-4 max-w-2xl">
+                Des formations professionnelles et pratiques, pensées pour répondre aux besoins du marché de l’emploi.
+              </p>
+            </div>
+            <Button asChild variant="outline">
+              <Link to="/formations">
+                Toutes les formations <ArrowRight />
+              </Link>
+            </Button>
+          </div>
+          <div className="mt-11 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+            {COURSES.map((course) => (
+              <CourseCard course={course} key={course.slug} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* POURQUOI */}
+      <section className="bg-navy text-white">
+        <div className="mx-auto grid max-w-7xl gap-14 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:items-center lg:py-24">
+          <div className="relative">
+            <Photo
+              alt="Un formateur accompagne des apprenants devant un ordinateur"
+              className="aspect-[4/3.4] rounded-[2rem] rounded-tl-[6rem]"
+              id={PHOTOS.classroom}
+              width={1000}
+            />
+            <div className="absolute -bottom-6 -right-2 rounded-2xl bg-orange p-5 shadow-xl sm:-right-6">
+              <GraduationCap className="size-8" />
+              <p className="mt-2 max-w-[11rem] text-sm font-extrabold leading-snug">Des formations concrètes, tournées vers l’emploi</p>
+            </div>
+          </div>
+          <div>
+            <p className="section-kicker !text-orange">Notre mission</p>
+            <h2 className="section-title mt-3 !text-white">{SITE.motto}</h2>
+            <div className="mt-8 space-y-4">
+              {MISSION_POINTS.map((point, index) => {
+                const Icon = missionIcons[index];
+                return (
+                  <article className="flex gap-5 rounded-2xl border border-white/10 bg-white/[.06] p-5" key={point.title}>
+                    <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-orange text-white">
+                      <Icon className="size-6" />
+                    </span>
+                    <div>
+                      <h3 className="text-lg font-extrabold">{point.title}</h3>
+                      <p className="mt-1.5 text-sm leading-6 text-white/70">{point.text}</p>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+            <Button asChild className="mt-8" variant="cta">
+              <Link to="/a-propos">
+                En savoir plus sur nous <ArrowRight />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* MOSAIQUE DIPLOMES */}
+      <section className="section-space">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="section-kicker">Des parcours qui mènent à la réussite</p>
+            <h2 className="section-title mx-auto mt-3">Formez-vous, obtenez votre brevet, avancez</h2>
+          </div>
+          <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4 md:grid-rows-2 md:gap-5">
+            <Photo alt="Diplômés réunis dans un amphithéâtre" className="col-span-2 row-span-2 min-h-72 rounded-3xl md:min-h-[26rem]" id={PHOTOS.auditorium} width={1000} />
+            <Photo alt="Étudiants qui lancent leur toque en l’air" className="min-h-40 rounded-3xl" id={PHOTOS.throwCaps} width={600} />
+            <Photo alt="Diplômée en toge" className="min-h-40 rounded-3xl" id={PHOTOS.womanGown} width={600} />
+            <Photo alt="Diplômés en toges bleues assis ensemble" className="col-span-2 min-h-40 rounded-3xl" id={PHOTOS.blueGraduates} width={900} />
+          </div>
+        </div>
+      </section>
+
+      {/* CERTIFICATION */}
+      <section className="section-space bg-muted">
+        <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:items-center">
+          <div>
+            <p className="section-kicker">Des acquis reconnus</p>
+            <h2 className="section-title mt-3">Un brevet de formation certifié</h2>
+            <p className="section-copy mt-5">
+              Nos formations sont conçues pour vous rendre rapidement opérationnel et faire reconnaître vos nouvelles compétences
+              auprès des employeurs.
+            </p>
+            <ul className="mt-7 space-y-4">
+              {[
+                "Formations professionnelles, pratiques et concrètes",
+                "Parcours orientés vers les réalités du monde du travail",
+                "Six domaines : média, comptabilité, langue, soft skills, informatique, fiscalité",
+                "Brevet de formation certifié à la clé",
+              ].map((item) => (
+                <li className="flex items-center gap-3 font-bold text-navy/85" key={item}>
+                  <CheckCircle2 className="size-6 shrink-0 text-orange" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <Button asChild className="mt-9" size="lg" variant="cta">
+              <Link to="/inscription">
+                Je m’inscris pour {SITE.inscription} <ArrowRight />
+              </Link>
+            </Button>
+          </div>
+          <div className="relative mx-auto w-full max-w-lg">
+            <div className="absolute -inset-4 rotate-3 rounded-[2rem] bg-orange" />
+            <Photo
+              alt="Une diplômée en toge tenant son brevet"
+              className="relative aspect-[4/4.4] rounded-[1.75rem]"
+              id={PHOTOS.womanGown}
+              width={900}
+            />
+            <div className="absolute -bottom-6 -left-4 flex items-center gap-3 rounded-2xl bg-white p-4 shadow-xl sm:-left-10">
+              <Award className="size-9 text-orange" />
+              <div>
+                <p className="text-xs font-extrabold uppercase tracking-widest text-orange-dark">Brevet</p>
+                <p className="font-extrabold text-navy">de formation certifié</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="section-space">
+        <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[.8fr_1.2fr]">
+          <div>
+            <p className="section-kicker">Questions fréquentes</p>
+            <h2 className="section-title mt-3">Vous avez une question ?</h2>
+            <p className="section-copy mt-4">Les réponses aux questions que l’on nous pose le plus souvent.</p>
+            <Button asChild className="mt-6" variant="outline">
+              <Link to="/contact">Nous contacter</Link>
+            </Button>
+          </div>
+          <Accordion className="space-y-3" collapsible defaultValue="faq-0" type="single">
+            {FAQS.map((faq, index) => (
+              <AccordionItem key={faq.q} value={`faq-${index}`}>
+                <AccordionTrigger>{faq.q}</AccordionTrigger>
+                <AccordionContent>{faq.a}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </section>
+
+      <Cta />
+    </>
+  );
+}
