@@ -5,6 +5,8 @@ import { Link } from "react-router-dom";
 import { Cta } from "@/components/site/Cta";
 import { CourseCard } from "@/components/site/CourseCard";
 import { Photo } from "@/components/site/Photo";
+import { TeamSection } from "@/components/site/TeamSection";
+import { TestimonialsSection } from "@/components/site/TestimonialsSection";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { COURSES, FAQS, MISSION_POINTS, PHOTOS, SITE } from "@/data/site";
@@ -182,6 +184,8 @@ export default function Home() {
         </div>
       </section>
 
+      <TeamSection />
+
       {/* CERTIFICATION */}
       <section className="section-space bg-muted">
         <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:items-center">
@@ -229,6 +233,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <TestimonialsSection />
 
       {/* FAQ */}
       <section className="section-space">

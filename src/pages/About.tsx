@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { Cta } from "@/components/site/Cta";
 import { PageHero } from "@/components/site/PageHero";
 import { Photo } from "@/components/site/Photo";
+import { TeamSection } from "@/components/site/TeamSection";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { MISSION_POINTS, PHOTOS, SITE } from "@/data/site";
@@ -113,6 +114,8 @@ export default function About() {
           </div>
         </div>
       </section>
+
+      <TeamSection />
 
       <section className="bg-muted">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:items-center">

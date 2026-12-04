@@ -26,3 +26,12 @@ Les couleurs et styles sont dans `src/index.css` (bloc `@theme`). Le logo est da
 **Option B — Envoi manuel**
 1. `npm run build`
 2. Envoyez le **contenu** du dossier `dist/` dans `public_html` (Gestionnaire de fichiers ou FTP).
+
+## Équipe et témoignages
+
+Ces deux sections n'apparaissent sur le site que lorsqu'elles contiennent de vraies données :
+
+- **Formateurs** : `src/data/team.ts` (photos dans `src/assets/team/`)
+- **Témoignages** : `src/data/testimonials.ts` (photos dans `src/assets/temoignages/`)
+
+Ne publier que de vrais formateurs et de vrais avis d'apprenants, avec leur accord.
