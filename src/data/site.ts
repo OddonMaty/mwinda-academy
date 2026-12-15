@@ -216,6 +216,32 @@ export const MISSION_POINTS = [
   },
 ];
 
+export const WHY_US = [
+  {
+    title: "Des formations pratiques",
+    text: "Des parcours orientés vers les réalités du monde du travail : on apprend en faisant, pas seulement en écoutant.",
+  },
+  {
+    title: "Un accès simple",
+    text: `Inscription ouverte à ${SITE.inscription}, un dossier clair et un reçu numéroté pour chaque paiement.`,
+  },
+  {
+    title: "Un suivi de chaque apprenant",
+    text: "Présences contrôlées, évaluations annoncées à l’avance et accompagnement en cas de difficulté.",
+  },
+  {
+    title: "Un brevet à la clé",
+    text: "À l’issue du parcours, un brevet de formation délivré par l’Académie valorise vos acquis auprès des employeurs.",
+  },
+];
+
+export const JOURNEY = [
+  { title: "Choisir", text: "Parcourez les six domaines et repérez la formation qui correspond à votre projet." },
+  { title: "S’inscrire", text: "Remplissez le formulaire en ligne ou passez à l’accueil avec votre dossier." },
+  { title: "Se former", text: "Suivez les cours, pratiquez avec vos formateurs et faites-vous évaluer." },
+  { title: "Obtenir son brevet", text: "Recevez votre brevet de formation et avancez dans votre vie professionnelle." },
+];
+
 export const VISION =
   "Devenir une institution de référence en matière de formation professionnelle en République démocratique du Congo, puis développer progressivement nos activités dans d’autres provinces et pays de la région.";
 

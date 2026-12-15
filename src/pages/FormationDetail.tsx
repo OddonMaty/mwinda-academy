@@ -14,7 +14,7 @@ import { COURSES, SITE, whatsappLink } from "@/data/site";
 export default function FormationDetail() {
   const { slug } = useParams();
   const course = COURSES.find((c) => c.slug === slug);
-  usePageTitle(course ? `Formation ${course.title}` : undefined);
+  usePageTitle(course ? `Formation ${course.title}` : undefined, course?.short);
   if (!course) return <Navigate replace to="/formations" />;
 
   const others = COURSES.filter((c) => c.slug !== course.slug).slice(0, 3);

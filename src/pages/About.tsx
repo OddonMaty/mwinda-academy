@@ -18,7 +18,7 @@ const values = [
 ];
 
 export default function About() {
-  usePageTitle("À propos");
+  usePageTitle("À propos", "Mission, vision, valeurs et vie à l’Académie : découvrez Mwinda Academy, la branche formation de Mwinda Global Holding à Lubumbashi.");
   return (
     <>
       <PageHero

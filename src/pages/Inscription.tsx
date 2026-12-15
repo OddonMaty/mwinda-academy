@@ -15,7 +15,7 @@ const steps = [
 ];
 
 export default function Inscription() {
-  usePageTitle("Inscription");
+  usePageTitle("Inscription", "Inscrivez-vous à Mwinda Academy : étapes, pièces à fournir et formulaire d’inscription en ligne.");
   const location = useLocation();
   const defaultFormation = (location.state as { formation?: string } | null)?.formation ?? "";
 

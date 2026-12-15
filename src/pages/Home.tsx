@@ -1,5 +1,5 @@
 import { usePageTitle } from "@/lib/usePageTitle";
-import { ArrowRight, Award, BadgeCheck, CheckCircle2, GraduationCap, Heart, Target, BookOpen } from "lucide-react";
+import { ArrowRight, Award, BadgeCheck, BookOpen, CheckCircle2, GraduationCap, Heart, Target, Wallet, ClipboardCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { Cta } from "@/components/site/Cta";
@@ -9,9 +9,10 @@ import { TeamSection } from "@/components/site/TeamSection";
 import { TestimonialsSection } from "@/components/site/TestimonialsSection";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import { COURSES, FAQS, MISSION_POINTS, PHOTOS, SITE } from "@/data/site";
+import { COURSES, FAQS, JOURNEY, MISSION_POINTS, PHOTOS, SITE, WHY_US } from "@/data/site";
 
 const missionIcons = [Target, Heart, BookOpen];
+const whyIcons = [BookOpen, Wallet, ClipboardCheck, Award];
 
 export default function Home() {
   usePageTitle(undefined);
@@ -125,6 +126,30 @@ export default function Home() {
         </div>
       </section>
 
+      {/* POURQUOI NOUS CHOISIR */}
+      <section className="section-space bg-muted">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="max-w-2xl">
+            <p className="section-kicker">Pourquoi Mwinda Academy</p>
+            <h2 className="section-title mt-3">Une formation sérieuse, accessible et suivie</h2>
+          </div>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {WHY_US.map((item, index) => {
+              const Icon = whyIcons[index];
+              return (
+                <article className="rounded-2xl border bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(10,44,94,0.12)]" key={item.title}>
+                  <span className="grid size-12 place-items-center rounded-xl bg-orange/15 text-orange-dark">
+                    <Icon className="size-6" />
+                  </span>
+                  <h3 className="mt-4 text-lg font-extrabold text-navy">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.text}</p>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* POURQUOI */}
       <section className="bg-navy text-white">
         <div className="mx-auto grid max-w-7xl gap-14 px-5 py-12 sm:px-8 lg:grid-cols-2 lg:items-center lg:py-16">
@@ -162,6 +187,35 @@ export default function Home() {
             <Button asChild className="mt-8" variant="cta">
               <Link to="/a-propos">
                 En savoir plus sur nous <ArrowRight />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* PARCOURS */}
+      <section className="section-space">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="section-kicker">Votre parcours</p>
+            <h2 className="section-title mx-auto mt-3">De l’inscription au brevet en 4 étapes</h2>
+          </div>
+          <ol className="relative mt-10 grid gap-8 md:grid-cols-4 md:gap-5">
+            <div className="absolute left-[12.5%] right-[12.5%] top-7 hidden border-t-2 border-dashed border-orange/50 md:block" />
+            {JOURNEY.map((step, index) => (
+              <li className="relative text-center" key={step.title}>
+                <span className="relative mx-auto grid size-14 place-items-center rounded-full bg-orange text-xl font-extrabold text-white shadow-[0_10px_25px_rgba(247,148,29,0.4)]">
+                  {index + 1}
+                </span>
+                <h3 className="mt-4 text-lg font-extrabold text-navy">{step.title}</h3>
+                <p className="mx-auto mt-2 max-w-[16rem] text-sm leading-6 text-muted-foreground">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-10 text-center">
+            <Button asChild size="lg" variant="cta">
+              <Link to="/inscription">
+                Commencer mon inscription <ArrowRight />
               </Link>
             </Button>
           </div>

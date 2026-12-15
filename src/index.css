@@ -112,6 +112,22 @@
   }
 }
 
+/* Apparition au défilement (désactivée si l'utilisateur préfère moins d'animations) */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.6s ease-out var(--reveal-delay, 0ms),
+      transform 0.6s ease-out var(--reveal-delay, 0ms);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

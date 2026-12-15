@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, Menu, Phone } from "lucide-react";
 import { Link, NavLink } from "react-router-dom";
 
@@ -24,6 +24,14 @@ export const NAV = [
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [compact, setCompact] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setCompact(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <>
@@ -41,10 +49,24 @@ export function Header() {
         </div>
       </div>
 
-      <header className="sticky top-0 z-40 border-b bg-white/95 backdrop-blur">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
+      <header
+        className={cn(
+          "sticky top-0 z-40 border-b bg-white/95 backdrop-blur transition-shadow duration-300",
+          compact && "shadow-[0_8px_30px_rgba(10,44,94,0.1)]",
+        )}
+      >
+        <div
+          className={cn(
+            "mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 transition-[height] duration-300 sm:px-8",
+            compact ? "h-16" : "h-20",
+          )}
+        >
           <Link aria-label="Mwinda Academy, accueil" to="/">
-            <img alt="Mwinda Academy" className="h-[4.25rem] w-auto" src={logo} />
+            <img
+              alt="Mwinda Academy"
+              className={cn("w-auto transition-[height] duration-300", compact ? "h-12" : "h-[4.25rem]")}
+              src={logo}
+            />
           </Link>
 
           <nav aria-label="Navigation principale" className="hidden items-center gap-1 lg:flex">

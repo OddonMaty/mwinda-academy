@@ -8,7 +8,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { PHOTOS, SITE, whatsappLink } from "@/data/site";
 
 export default function Contact() {
-  usePageTitle("Contact");
+  usePageTitle("Contact", "Contactez Mwinda Academy à Lubumbashi, quartier Kalubwe : téléphone, WhatsApp, e-mail et plan d’accès.");
   const items = [
     {
       icon: MapPin,
@@ -102,6 +102,18 @@ export default function Contact() {
               <RegistrationForm mode="contact" />
             </CardContent>
           </Card>
+        </div>
+      </section>
+
+      <section className="px-5 pb-14 sm:px-8">
+        <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl border">
+          <iframe
+            className="h-80 w-full border-0 sm:h-96"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            src={`https://www.google.com/maps?q=${encodeURIComponent("Avenue Dépôt 25, Kalubwe, Lubumbashi")}&output=embed`}
+            title="Plan d’accès à Mwinda Academy, Lubumbashi"
+          />
         </div>
       </section>
     </>
