@@ -9,7 +9,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { Photo } from "@/components/site/Photo";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { COURSES, SITE, whatsappLink } from "@/data/site";
+import { COURSE_INFO, COURSES, SITE, whatsappLink } from "@/data/site";
 
 export default function FormationDetail() {
   const { slug } = useParams();
@@ -18,6 +18,15 @@ export default function FormationDetail() {
   if (!course) return <Navigate replace to="/formations" />;
 
   const others = COURSES.filter((c) => c.slug !== course.slug).slice(0, 3);
+  const info = COURSE_INFO[course.slug];
+  const infoRows = (
+    [
+      ["Durée", info?.duration],
+      ["Horaires", info?.schedule],
+      ["Niveau", info?.level],
+      ["Prochaine rentrée", info?.nextStart],
+    ] as [string, string | undefined][]
+  ).filter((row): row is [string, string] => Boolean(row[1]));
 
   return (
     <>
@@ -72,6 +81,23 @@ export default function FormationDetail() {
 
           <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
             <Photo alt={`Formation ${course.title}`} className="aspect-[4/3] rounded-3xl" id={course.photo} width={900} />
+            {infoRows.length > 0 && (
+              <Card className="gap-4 py-6">
+                <CardHeader>
+                  <CardTitle>Informations pratiques</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <dl className="space-y-3 text-sm">
+                    {infoRows.map(([label, value]) => (
+                      <div className="flex justify-between gap-4 border-b pb-3 last:border-0 last:pb-0" key={label}>
+                        <dt className="font-bold text-muted-foreground">{label}</dt>
+                        <dd className="text-right font-extrabold text-navy">{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </CardContent>
+              </Card>
+            )}
             <Card className="gap-4 py-6">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">

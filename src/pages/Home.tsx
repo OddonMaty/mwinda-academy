@@ -3,13 +3,14 @@ import { ArrowRight, Award, BadgeCheck, BookOpen, CheckCircle2, GraduationCap, H
 import { Link } from "react-router-dom";
 
 import { Cta } from "@/components/site/Cta";
+import { Gallery } from "@/components/site/Gallery";
 import { CourseCard } from "@/components/site/CourseCard";
 import { Photo } from "@/components/site/Photo";
 import { TeamSection } from "@/components/site/TeamSection";
 import { TestimonialsSection } from "@/components/site/TestimonialsSection";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import { COURSES, FAQS, JOURNEY, MISSION_POINTS, PHOTOS, SITE, WHY_US } from "@/data/site";
+import { COURSES, FAQS, JOURNEY, MISSION_POINTS, PHOTOS, SITE, STATS, WHY_US } from "@/data/site";
 
 const missionIcons = [Target, Heart, BookOpen];
 const whyIcons = [BookOpen, Wallet, ClipboardCheck, Award];
@@ -87,12 +88,15 @@ export default function Home() {
       {/* CHIFFRES */}
       <section className="border-y bg-white">
         <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x px-5 py-8 sm:px-8 lg:grid-cols-4">
-          {[
-            ["6", "domaines de formation"],
-            ["Certifié", "brevet de formation"],
-            [SITE.inscription, "inscription ouverte"],
-            ["Lubumbashi", "quartier Kalubwe"],
-          ].map(([value, label]) => (
+          {(STATS.length >= 3
+            ? STATS.slice(0, 4)
+            : [
+                ["6", "domaines de formation"],
+                ["Certifié", "brevet de formation"],
+                [SITE.inscription, "inscription ouverte"],
+                ["Lubumbashi", "quartier Kalubwe"],
+              ]
+          ).map(([value, label]) => (
             <div className="px-4 py-4 text-center lg:py-2" key={label}>
               <p className="text-2xl font-extrabold tracking-tight text-primary sm:text-3xl">{value}</p>
               <p className="mt-1 text-sm text-muted-foreground">{label}</p>
@@ -237,6 +241,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <Gallery />
 
       <TeamSection />
 

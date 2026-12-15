@@ -5,7 +5,7 @@ import { CourseIcon } from "@/components/site/CourseIcon";
 import { Photo } from "@/components/site/Photo";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { SITE, type Course } from "@/data/site";
+import { COURSE_INFO, SITE, type Course } from "@/data/site";
 
 export function CourseCard({ course }: { course: Course }) {
   return (
@@ -32,6 +32,15 @@ export function CourseCard({ course }: { course: Course }) {
         <CardTitle className="text-2xl">{course.title}</CardTitle>
       </CardHeader>
       <CardContent className="mt-3 flex-1 pb-6">
+        {(COURSE_INFO[course.slug]?.duration || COURSE_INFO[course.slug]?.level) && (
+          <p className="mb-3 flex flex-wrap gap-2 text-xs font-extrabold">
+            {[COURSE_INFO[course.slug]?.duration, COURSE_INFO[course.slug]?.level].filter(Boolean).map((chip) => (
+              <span className="rounded-full bg-accent px-3 py-1 text-primary" key={chip}>
+                {chip}
+              </span>
+            ))}
+          </p>
+        )}
         <ul className="space-y-1.5 text-sm font-semibold text-muted-foreground">
           {course.items.map((item) => (
             <li className="flex items-start gap-2" key={item.title}>

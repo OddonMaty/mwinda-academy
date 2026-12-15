@@ -216,6 +216,20 @@ export const MISSION_POINTS = [
   },
 ];
 
+/**
+ * Informations pratiques par formation (clé = slug : media, comptabilite, langue, soft-skills, informatique, fiscalite).
+ * Rien ne s'affiche tant qu'un champ n'est pas renseigné. Exemple :
+ *   comptabilite: { duration: "3 mois", schedule: "Lundi, mercredi, vendredi · 14h-17h", level: "Débutant", nextStart: "5 janvier 2027" }
+ */
+export type CourseInfo = { duration?: string; schedule?: string; level?: string; nextStart?: string };
+export const COURSE_INFO: Record<string, CourseInfo> = {};
+
+/** Date de la prochaine rentrée (ex. "5 janvier 2027") : affichée dans la barre du haut si renseignée. */
+export const NEXT_INTAKE: string | null = null;
+
+/** Chiffres réels de l'Académie (ex. ["120+", "apprenants formés"]) : remplacent ceux de l'accueil si au moins 3 sont renseignés. */
+export const STATS: [string, string][] = [];
+
 export const WHY_US = [
   {
     title: "Des formations pratiques",
