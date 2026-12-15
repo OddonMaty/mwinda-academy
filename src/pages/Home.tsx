@@ -341,24 +341,26 @@ export default function Home() {
       </section>
 
       {/* FAQ */}
-      <section className="section-space">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[.8fr_1.2fr]">
-          <div>
+      <section className="bg-white py-12 sm:py-14">
+        <div className="mx-auto max-w-3xl px-5 sm:px-8">
+          <div className="text-center">
             <p className="section-kicker">Questions fréquentes</p>
-            <h2 className="section-title mt-3">Vous avez une question ?</h2>
-            <p className="section-copy mt-4">Les réponses aux questions que l’on nous pose le plus souvent.</p>
-            <Button asChild className="mt-6" variant="outline">
-              <Link to="/contact">Nous contacter</Link>
-            </Button>
+            <h2 className="mt-2 text-2xl font-extrabold text-navy sm:text-3xl">Vous avez une question ?</h2>
           </div>
-          <Accordion className="space-y-3" collapsible defaultValue="faq-0" type="single">
+          <Accordion className="mt-6 divide-y border-y" collapsible type="single">
             {FAQS.map((faq, index) => (
-              <AccordionItem key={faq.q} value={`faq-${index}`}>
-                <AccordionTrigger>{faq.q}</AccordionTrigger>
-                <AccordionContent>{faq.a}</AccordionContent>
+              <AccordionItem className="rounded-none border-0" key={faq.q} value={`faq-${index}`}>
+                <AccordionTrigger className="px-1 py-3.5 text-sm sm:text-base">{faq.q}</AccordionTrigger>
+                <AccordionContent className="px-1 pb-4 text-sm leading-6">{faq.a}</AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
+          <p className="mt-5 text-center text-sm text-muted-foreground">
+            Une autre question ?{" "}
+            <Link className="font-bold text-primary hover:underline" to="/contact">
+              Contactez-nous
+            </Link>
+          </p>
         </div>
       </section>
 
