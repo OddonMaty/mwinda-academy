@@ -216,6 +216,61 @@ export const MISSION_POINTS = [
   },
 ];
 
+export const VISION =
+  "Devenir une institution de référence en matière de formation professionnelle en République démocratique du Congo, puis développer progressivement nos activités dans d’autres provinces et pays de la région.";
+
+export const ACADEMY_VALUES = [
+  "Professionnalisme et excellence",
+  "Intégrité, honnêteté et transparence",
+  "Discipline et ponctualité",
+  "Respect mutuel et égalité de traitement",
+  "Innovation et esprit d’équipe",
+  "Responsabilité et respect des engagements",
+];
+
+export const ENROLL_STEPS = [
+  "Choisissez votre formation et prenez connaissance de sa durée, de ses objectifs et des conditions de participation.",
+  "Retirez le formulaire d’inscription auprès du secrétariat ou envoyez votre demande depuis ce site.",
+  "Remettez les pièces demandées pour votre dossier, qui est vérifié puis enregistré.",
+  "Réglez les frais auprès d’un agent autorisé ou par un canal officiel de l’Académie.",
+  "Recevez votre reçu numéroté et la confirmation de votre inscription.",
+];
+
+export const ENROLL_DOCS = [
+  "Formulaire d’inscription dûment rempli",
+  "Copie d’une pièce d’identité ou d’un document admis",
+  "Vos coordonnées de contact",
+  "Une photo d’identité, si nécessaire",
+  "Les documents scolaires ou professionnels exigés par la formation",
+];
+
+export const CAMPUS_RULES = [
+  {
+    title: "Ponctualité et assiduité",
+    text: "Les horaires de cours sont communiqués par la Direction. Une fiche de présence est tenue à chaque séance : en cas d’absence, prévenez le secrétariat ou le formateur.",
+  },
+  {
+    title: "Respect de chacun",
+    text: "Le respect entre apprenants, formateurs et personnel est la règle. Insultes, menaces, harcèlement et discrimination n’ont pas leur place à l’Académie.",
+  },
+  {
+    title: "Tenue propre et décente",
+    text: "Une tenue propre et adaptée à un cadre professionnel est attendue. Un équipement spécifique peut être demandé pour certains travaux pratiques, par sécurité.",
+  },
+  {
+    title: "Téléphones en mode silencieux",
+    text: "Les téléphones et appareils ne doivent pas perturber les cours ni les examens : silencieux ou rangés pendant l’activité si le formateur le demande.",
+  },
+  {
+    title: "Locaux et matériel",
+    text: "Salles, ateliers et sanitaires restent propres, et le matériel est utilisé avec soin. Toute panne ou dégradation se signale immédiatement.",
+  },
+  {
+    title: "Visiteurs",
+    text: "Les visiteurs se présentent d’abord à l’accueil et indiquent l’objet de leur visite. L’accès aux salles et aux ateliers peut être soumis à autorisation.",
+  },
+];
+
 export const FAQS = [
   {
     q: "Comment m’inscrire à une formation ?",
@@ -232,6 +287,18 @@ export const FAQS = [
   {
     q: "Où se trouve Mwinda Academy ?",
     a: "À Lubumbashi, quartier Kalubwe, avenue Dépôt, n° 25. Mwinda Academy est une marque de Mwinda Global Holding SARL.",
+  },
+  {
+    q: "Le brevet est-il un diplôme d’État ?",
+    a: "Non. Le brevet de formation est délivré par Mwinda Academy après vérification de votre inscription, de votre participation et des exigences du programme. Il atteste de la formation suivie ; il ne s’agit pas d’un diplôme d’État.",
+  },
+  {
+    q: "Comment sont suivis les apprenants ?",
+    a: "Une fiche de présence est tenue à chaque séance et la progression de chacun est suivie par la coordination pédagogique. Les évaluations (exercices, travaux, démonstrations pratiques, tests ou examen final) sont annoncées à l’avance avec leurs critères, et vos résultats restent confidentiels.",
+  },
+  {
+    q: "Que faire en cas de problème ou de réclamation ?",
+    a: "Écrivez-nous ou venez à l’accueil : votre réclamation est enregistrée, examinée de façon impartiale par une personne désignée par la Direction, et vous recevez une réponse dans un délai raisonnable. Une décision contestée peut faire l’objet d’une demande écrite de réexamen.",
   },
 ];
 

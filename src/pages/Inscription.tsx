@@ -6,7 +6,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { Photo } from "@/components/site/Photo";
 import { RegistrationForm } from "@/components/site/RegistrationForm";
 import { Card, CardContent } from "@/components/ui/card";
-import { PHOTOS, SITE } from "@/data/site";
+import { ENROLL_DOCS, ENROLL_STEPS, PHOTOS, SITE } from "@/data/site";
 
 const steps = [
   { icon: ClipboardList, title: "Choisissez", text: "Sélectionnez le domaine de formation qui correspond à votre projet." },
@@ -58,6 +58,41 @@ export default function Inscription() {
             </ol>
             <p className="flex items-center gap-2 text-sm font-bold text-navy/80">
               <CheckCircle2 className="size-5 text-orange" /> Brevet de formation certifié à l’issue du parcours
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-muted">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-20 sm:px-8 lg:grid-cols-2">
+          <div>
+            <p className="section-kicker">Comment s’inscrire</p>
+            <h2 className="section-title mt-3">Les étapes de l’inscription</h2>
+            <ol className="mt-8 space-y-4">
+              {ENROLL_STEPS.map((step, index) => (
+                <li className="flex gap-4" key={step}>
+                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-orange text-sm font-extrabold text-white">
+                    {index + 1}
+                  </span>
+                  <p className="pt-1 text-sm leading-6 text-navy/80">{step}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div>
+            <p className="section-kicker">Votre dossier</p>
+            <h2 className="section-title mt-3">Pièces à prévoir</h2>
+            <ul className="mt-8 space-y-3">
+              {ENROLL_DOCS.map((doc) => (
+                <li className="flex items-start gap-3 rounded-xl border bg-white p-4 text-sm font-bold text-navy" key={doc}>
+                  <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-orange" />
+                  {doc}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-sm leading-6 text-muted-foreground">
+              Les pièces exactes dépendent de la formation choisie. Les informations de votre dossier restent confidentielles. Chaque
+              paiement donne lieu à un reçu numéroté.
             </p>
           </div>
         </div>

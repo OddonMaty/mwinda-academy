@@ -70,6 +70,13 @@ export default function Contact() {
                 </li>
               ))}
             </ul>
+            <div className="mt-8 rounded-2xl border bg-muted p-5">
+              <p className="font-extrabold text-navy">Une réclamation ou un problème ?</p>
+              <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                Signalez-le par WhatsApp, par e-mail ou à l’accueil. Votre demande est enregistrée, examinée de façon impartiale et
+                vous recevez une réponse dans un délai raisonnable.
+              </p>
+            </div>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button asChild variant="cta">
                 <a
