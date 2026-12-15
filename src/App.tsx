@@ -2,6 +2,8 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 import { Layout } from "@/components/site/Layout";
 import About from "@/pages/About";
+import ActualiteDetail from "@/pages/ActualiteDetail";
+import Actualites from "@/pages/Actualites";
 import Contact from "@/pages/Contact";
 import FormationDetail from "@/pages/FormationDetail";
 import Formations from "@/pages/Formations";
@@ -17,6 +19,8 @@ export default function App() {
           <Route element={<Home />} index />
           <Route element={<Formations />} path="formations" />
           <Route element={<FormationDetail />} path="formations/:slug" />
+          <Route element={<Actualites />} path="actualites" />
+          <Route element={<ActualiteDetail />} path="actualites/:slug" />
           <Route element={<About />} path="a-propos" />
           <Route element={<Inscription />} path="inscription" />
           <Route element={<Contact />} path="contact" />

@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 
 import { CourseIcon } from "@/components/site/CourseIcon";
 import { Cta } from "@/components/site/Cta";
+import { NewsCard } from "@/components/site/NewsCard";
 import { Gallery } from "@/components/site/Gallery";
 import { CourseCard } from "@/components/site/CourseCard";
 import { Photo } from "@/components/site/Photo";
@@ -11,6 +12,7 @@ import { TeamSection } from "@/components/site/TeamSection";
 import { TestimonialsSection } from "@/components/site/TestimonialsSection";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
+import { sortedNews } from "@/data/news";
 import { COURSE_GROUPS, COURSES, FAQS, JOURNEY, MISSION_POINTS, PHOTOS, SITE, STATS, WHY_US } from "@/data/site";
 
 const missionIcons = [Target, Heart, BookOpen];
@@ -316,6 +318,30 @@ export default function Home() {
       </section>
 
       <TestimonialsSection />
+
+      {/* ACTUALITES */}
+      <section className="section-space">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div>
+              <p className="section-kicker">Actualités</p>
+              <h2 className="section-title mt-3">Les dernières annonces de l’Académie</h2>
+            </div>
+            <Button asChild variant="outline">
+              <Link to="/actualites">
+                Toutes les actualités <ArrowRight />
+              </Link>
+            </Button>
+          </div>
+          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {sortedNews()
+              .slice(0, 3)
+              .map((item) => (
+                <NewsCard item={item} key={item.slug} />
+              ))}
+          </div>
+        </div>
+      </section>
 
       {/* FAQ */}
       <section className="section-space">

@@ -68,6 +68,7 @@ export function Footer() {
           <div className="mt-4 flex flex-col gap-3 text-sm text-white/65">
             <Link className="hover:text-white" to="/">Accueil</Link>
             <Link className="hover:text-white" to="/formations">Formations</Link>
+            <Link className="hover:text-white" to="/actualites">Actualités</Link>
             <Link className="hover:text-white" to="/a-propos">À propos</Link>
             <Link className="hover:text-white" to="/inscription">Inscription</Link>
             <Link className="hover:text-white" to="/contact">Contact</Link>

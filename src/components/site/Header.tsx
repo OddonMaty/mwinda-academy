@@ -18,6 +18,7 @@ import { NEXT_INTAKE, SITE } from "@/data/site";
 export const NAV = [
   { label: "Accueil", to: "/" },
   { label: "Formations", to: "/formations" },
+  { label: "Actualités", to: "/actualites" },
   { label: "À propos", to: "/a-propos" },
   { label: "Contact", to: "/contact" },
 ];
