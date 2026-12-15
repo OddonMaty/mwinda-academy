@@ -20,22 +20,22 @@ export default function Home() {
       {/* HERO */}
       <section className="relative bg-muted">
         <div className="absolute -left-28 top-20 size-80 rounded-full bg-orange/20 blur-3xl" />
-        <div className="relative mx-auto grid min-h-[680px] max-w-7xl items-center gap-12 px-5 py-14 sm:px-8 lg:grid-cols-[1.05fr_.95fr] lg:py-20">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 py-8 sm:px-8 lg:grid-cols-[1.1fr_.9fr] lg:py-10">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full bg-orange/15 px-3.5 py-2 text-[0.7rem] font-extrabold uppercase tracking-widest text-orange-dark">
               <span className="size-2 rounded-full bg-orange" />
               {SITE.holding} vous présente
             </span>
-            <h1 className="mt-6 text-[2.75rem] font-extrabold leading-[1.05] tracking-[-0.05em] text-navy sm:text-6xl lg:text-[4.1rem]">
+            <h1 className="mt-4 text-4xl font-extrabold leading-[1.05] tracking-[-0.05em] text-navy sm:text-5xl lg:text-[3.2rem]">
               Apprendre.
               <br />
               Se former. <span className="text-orange">Réussir.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">
+            <p className="mt-4 max-w-xl text-base leading-7 sm:text-lg text-muted-foreground">
               Formations professionnelles et renforcement de capacité à Lubumbashi : des parcours pratiques,
               orientés vers les réalités du monde du travail et validés par un brevet de formation certifié.
             </p>
-            <div className="mt-9 flex flex-col gap-4 sm:flex-row">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <Button asChild size="lg" variant="cta">
                 <Link to="/formations">
                   Découvrir les formations <ArrowRight />
@@ -47,7 +47,7 @@ export default function Home() {
                 </Link>
               </Button>
             </div>
-            <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm font-bold text-navy/80">
+            <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-sm font-bold text-navy/80">
               {["Brevet de formation certifié", "Formations pratiques", `Inscription à ${SITE.inscription}`].map((item) => (
                 <li className="flex items-center gap-2" key={item}>
                   <CheckCircle2 className="size-5 text-orange" />
@@ -57,11 +57,11 @@ export default function Home() {
             </ul>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[540px] lg:mr-0">
+          <div className="relative mx-auto w-full max-w-[420px] lg:mr-0">
             <div className="absolute -right-6 -top-8 size-36 rounded-full border-[24px] border-orange/80" />
             <Photo
               alt="Un diplômé en toge, souriant, à la fin de sa formation"
-              className="relative aspect-[4/4.6] rounded-[2.25rem] rounded-br-[7rem] border-[10px] border-white shadow-[0_30px_80px_rgba(10,44,94,0.2)]"
+              className="relative aspect-[4/3.9] rounded-[2.25rem] rounded-br-[7rem] border-[10px] border-white shadow-[0_30px_80px_rgba(10,44,94,0.2)]"
               id={PHOTOS.graduateHero}
               priority
               width={1100}
@@ -117,7 +117,7 @@ export default function Home() {
               </Link>
             </Button>
           </div>
-          <div className="mt-11 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {COURSES.map((course) => (
               <CourseCard course={course} key={course.slug} />
             ))}
@@ -127,7 +127,7 @@ export default function Home() {
 
       {/* POURQUOI */}
       <section className="bg-navy text-white">
-        <div className="mx-auto grid max-w-7xl gap-14 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:items-center lg:py-24">
+        <div className="mx-auto grid max-w-7xl gap-14 px-5 py-12 sm:px-8 lg:grid-cols-2 lg:items-center lg:py-16">
           <div className="relative">
             <Photo
               alt="Un formateur accompagne des apprenants devant un ordinateur"

@@ -64,7 +64,7 @@ export default function Inscription() {
       </section>
 
       <section className="bg-muted">
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-20 sm:px-8 lg:grid-cols-2">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 lg:grid-cols-2">
           <div>
             <p className="section-kicker">Comment s’inscrire</p>
             <h2 className="section-title mt-3">Les étapes de l’inscription</h2>

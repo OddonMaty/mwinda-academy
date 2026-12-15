@@ -74,12 +74,12 @@ export default function About() {
       </section>
 
       <section className="bg-navy text-white">
-        <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
+        <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
           <div className="max-w-2xl">
             <p className="section-kicker !text-orange">Notre mission</p>
             <h2 className="section-title mt-3 !text-white">Ce qui guide chacune de nos formations</h2>
           </div>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
             {MISSION_POINTS.map((point, index) => (
               <article className="rounded-2xl border border-white/10 bg-white/[.06] p-7" key={point.title}>
                 <span className="text-5xl font-extrabold text-orange/90">0{index + 1}</span>
@@ -118,7 +118,7 @@ export default function About() {
             <p className="section-kicker">Nos valeurs</p>
             <h2 className="section-title mt-3">Les valeurs du groupe Mwinda Global</h2>
           </div>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((value) => (
               <Card className="gap-3 py-7" key={value.title}>
                 <CardHeader>
@@ -137,13 +137,13 @@ export default function About() {
       </section>
 
       <section className="bg-muted">
-        <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
+        <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
           <div className="max-w-2xl">
             <p className="section-kicker">Vie à l’Académie</p>
             <h2 className="section-title mt-3">Un cadre sérieux et respectueux pour bien apprendre</h2>
             <p className="section-copy mt-4">Quelques règles simples, valables pour tous, pour que chacun se forme dans de bonnes conditions.</p>
           </div>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {CAMPUS_RULES.map((rule) => (
               <Card className="gap-2 py-6" key={rule.title}>
                 <CardHeader>
@@ -161,7 +161,7 @@ export default function About() {
       <TeamSection />
 
       <section>
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:items-center">
+        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-12 sm:px-8 lg:grid-cols-2 lg:items-center">
           <Photo
             alt="Des apprenants en formation autour d’ordinateurs"
             className="aspect-[4/3] rounded-[2rem]"

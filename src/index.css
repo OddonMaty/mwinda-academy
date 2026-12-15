@@ -83,7 +83,7 @@
 
 @layer components {
   .section-space {
-    padding-block: 5.5rem;
+    padding-block: 3.5rem;
   }
 
   .section-kicker {
@@ -108,7 +108,7 @@
 
 @media (max-width: 640px) {
   .section-space {
-    padding-block: 4rem;
+    padding-block: 2.75rem;
   }
 }
 

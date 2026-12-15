@@ -6,8 +6,8 @@ import { SITE, whatsappLink } from "@/data/site";
 
 export function Cta() {
   return (
-    <section className="px-5 pb-24 sm:px-8">
-      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-primary px-6 py-14 text-center text-white sm:px-12">
+    <section className="px-5 pb-14 sm:px-8">
+      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-primary px-6 py-10 text-center text-white sm:px-12">
         <div className="absolute -left-20 -top-28 size-64 rounded-full border-[45px] border-white/10" />
         <div className="absolute -bottom-32 -right-16 size-72 rounded-full bg-orange/25" />
         <div className="relative mx-auto max-w-2xl">
