@@ -10,6 +10,7 @@ import { Photo } from "@/components/site/Photo";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { COURSE_INFO, COURSES, SITE, whatsappLink } from "@/data/site";
+import { trainerForCourse, trainerPhoto } from "@/data/team";
 
 export default function FormationDetail() {
   const { slug } = useParams();
@@ -21,6 +22,8 @@ export default function FormationDetail() {
     .sort((a, b) => Number(b.group === course.group) - Number(a.group === course.group))
     .slice(0, 3);
   const info = COURSE_INFO[course.slug];
+  const trainer = trainerForCourse(course.slug);
+  const trainerImage = trainerPhoto(trainer?.photo);
   const infoRows = (
     [
       ["Durée", info?.duration],
@@ -83,6 +86,30 @@ export default function FormationDetail() {
 
           <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
             <Photo alt={`Formation ${course.title}`} className="aspect-[4/3] rounded-3xl" id={course.photo} width={900} />
+            {trainer && (
+              <Card className="gap-4 py-6">
+                <CardHeader>
+                  <CardTitle>Votre formateur</CardTitle>
+                </CardHeader>
+                <CardContent className="flex items-center gap-4">
+                  <span className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-full bg-gradient-to-br from-primary to-orange/80 text-xl font-extrabold text-white">
+                    {trainerImage ? (
+                      <img alt={trainer.name} className="size-full object-cover object-top" loading="lazy" src={trainerImage} />
+                    ) : (
+                      trainer.name
+                        .split(" ")
+                        .slice(0, 2)
+                        .map((word) => word[0]?.toUpperCase())
+                        .join("")
+                    )}
+                  </span>
+                  <div>
+                    <p className="font-extrabold text-navy">{trainer.name}</p>
+                    <p className="text-sm font-semibold text-primary">{trainer.role}</p>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
             {infoRows.length > 0 && (
               <Card className="gap-4 py-6">
                 <CardHeader>

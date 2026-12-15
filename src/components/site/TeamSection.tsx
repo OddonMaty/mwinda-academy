@@ -10,22 +10,22 @@ export function TeamSection({ id = "equipe" }: { id?: string }) {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <p className="section-kicker">Notre équipe</p>
-          <h2 className="section-title mx-auto mt-3">Des formateurs qui connaissent votre métier</h2>
+          <h2 className="section-title mx-auto mt-3">Des formateurs qui connaissent leur métier</h2>
           <p className="section-copy mt-4">
             Notre équipe pédagogique vous accompagne pas à pas, avec des formations pratiques et orientées vers l’emploi.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {TRAINERS.map((trainer) => {
             const src = trainerPhoto(trainer.photo);
             return (
               <Card className="group gap-0 overflow-hidden py-0 text-center" key={trainer.name}>
-                <div className="relative aspect-[4/4.4] bg-gradient-to-br from-primary via-sky to-orange/80">
+                <div className="relative aspect-[4/3.3] bg-gradient-to-br from-primary via-sky to-orange/80">
                   {src ? (
                     <img
                       alt={trainer.name}
-                      className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                      className="absolute inset-0 h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
                       loading="lazy"
                       src={src}
                     />
