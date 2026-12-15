@@ -77,7 +77,7 @@ export function Footer() {
 
         <div>
           <p className="font-extrabold">Nos formations</p>
-          <div className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2.5 text-sm text-white/65 min-[480px]:grid-cols-2">
+          <div className="mt-4 grid grid-cols-2 gap-x-5 gap-y-2.5 text-sm text-white/65">
             {COURSES.map((course) => (
               <Link className="hover:text-white" key={course.slug} to={`/formations/${course.slug}`}>
                 {course.title}

@@ -21,6 +21,10 @@ export const SITE = {
 };
 
 /** Photos libres de droits (Unsplash), appelées directement depuis les serveurs Unsplash. */
+export function localPhoto(id: string) {
+  return `/photos/${id}.jpg`;
+}
+
 export function photo(id: string, width = 1200) {
   return `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${width}&q=75`;
 }
