@@ -20,7 +20,7 @@ export function Photo({ id, alt, width = 1200, className, imgClassName, priority
   const [failed, setFailed] = useState(false);
   return (
     <div className={cn("relative overflow-hidden bg-gradient-to-br from-primary via-sky to-orange/80", className)}>
-      {!failed && (
+      {!failed && id && (
         <img
           alt={alt}
           className={cn("absolute inset-0 h-full w-full object-cover", imgClassName)}

@@ -6,6 +6,8 @@ export const SITE = {
   phoneDisplay: "+243 991 658 112",
   phoneTel: "tel:+243991658112",
   whatsapp: "243991658112",
+  inscriptionPhoneDisplay: "+243 842 264 653",
+  inscriptionPhoneTel: "tel:+243842264653",
   website: "www.mwindaglobal.cd",
   websiteUrl: "https://www.mwindaglobal.cd",
   email: "info@mwindaglobal.cd",
@@ -46,10 +48,29 @@ export const PHOTO_CREDITS = [
   "Vitaly Gariev",
 ];
 
-export type CourseIconName = "camera" | "calculator" | "language" | "users" | "laptop" | "scale";
+export type CourseIconName =
+  | "camera"
+  | "calculator"
+  | "language"
+  | "users"
+  | "laptop"
+  | "scale"
+  | "scissors"
+  | "sprout"
+  | "brush"
+  | "sparkles"
+  | "zap";
+
+export type CourseGroup = "pro" | "metiers";
+
+export const COURSE_GROUPS: { key: CourseGroup; label: string }[] = [
+  { key: "pro", label: "Formations professionnelles" },
+  { key: "metiers", label: "Métiers et savoir-faire" },
+];
 
 export type Course = {
   slug: string;
+  group: CourseGroup;
   number: number;
   title: string;
   icon: CourseIconName;
@@ -62,90 +83,88 @@ export type Course = {
 
 export const COURSES: Course[] = [
   {
-    slug: "media",
+    slug: "langue",
+    group: "pro",
     number: 1,
-    title: "Média",
-    icon: "camera",
-    photo: "1662078520028-a788a467b971",
-    short: "Photographie, création visuelle, design graphique, productions et contenus média.",
+    title: "Langue anglaise",
+    icon: "language",
+    photo: "1739301674006-75fe9653368f",
+    short: "Quatre modules : communication orale, communication écrite, anglais des affaires et préparation aux entretiens.",
     intro:
-      "Le domaine Média forme aux métiers de l’image et du contenu : photographier, concevoir des visuels, créer des supports graphiques et produire des contenus pour les médias et les réseaux.",
+      "La formation en anglais développe l’expression à l’oral et à l’écrit pour travailler, voyager, étudier et communiquer avec des partenaires du monde entier.",
+    items: [
+      { title: "Communication orale", text: "Comprendre et s’exprimer à voix haute dans les situations de tous les jours." },
+      { title: "Communication écrite", text: "Rédiger des messages, des e-mails et des documents clairs en anglais." },
+      { title: "Anglais des affaires", text: "Le vocabulaire et les usages de l’entreprise : réunions, courriers, négociation." },
+      { title: "Préparation aux entretiens", text: "Se préparer à présenter son parcours et à convaincre en entretien d’embauche." },
+    ],
+    forWho: ["Professionnels et entrepreneurs", "Étudiants", "Toute personne qui souhaite s’ouvrir à l’international"],
+  },
+  {
+    slug: "informatique",
+    group: "pro",
+    number: 2,
+    title: "Informatique",
+    icon: "laptop",
+    photo: "1526253038957-bce54e05968e",
+    short: "Bureautique professionnelle, administration de systèmes, réseaux, développement web et mobile.",
+    intro:
+      "Le domaine Informatique couvre les outils du quotidien professionnel, l’administration de systèmes et de réseaux, et la création de sites web et d’applications mobiles.",
     items: [
       {
-        title: "Photographie",
-        text: "Prise de vue, lumière, cadrage et retouche pour produire des images professionnelles.",
+        title: "Bureautique professionnelle",
+        text: "Word, Excel et les outils de bureau : devenir efficace sur les logiciels du quotidien.",
       },
+      { title: "Administration de systèmes", text: "Installer, configurer et maintenir les systèmes informatiques d’une organisation." },
+      { title: "Réseaux informatiques", text: "Comprendre, installer et dépanner un réseau informatique d’entreprise." },
+      {
+        title: "Développement web et mobile",
+        text: "Concevoir des sites web et des applications mobiles, de l’idée à la mise en ligne.",
+      },
+    ],
+    forWho: ["Débutants en informatique", "Futurs développeurs et techniciens", "Employés qui veulent gagner en efficacité"],
+  },
+  {
+    slug: "media",
+    group: "pro",
+    number: 3,
+    title: "Multimédia",
+    icon: "camera",
+    photo: "1662078520028-a788a467b971",
+    short: "Création visuelle, community management, production et gestion de contenus médias.",
+    intro:
+      "Le domaine Multimédia forme aux métiers de l’image et du contenu : concevoir des visuels, animer la communication sur les réseaux sociaux et produire des contenus pour les médias.",
+    items: [
       {
         title: "Création visuelle",
-        text: "Concevoir des visuels qui racontent une marque, un événement ou un message.",
+        text: "Photographie, design graphique et visuels qui racontent une marque, un événement ou un message.",
       },
       {
-        title: "Design graphique",
-        text: "Affiches, logos, supports de communication : les bases et les outils du métier.",
+        title: "Stratégie de communication réseaux sociaux (CM)",
+        text: "Définir une ligne éditoriale et animer les réseaux sociaux d’une marque ou d’une organisation.",
       },
       {
-        title: "Productions et contenus média",
-        text: "Préparer, réaliser et diffuser des contenus pour la presse, le web et les réseaux sociaux.",
+        title: "Production et gestion de contenus médias",
+        text: "Préparer, réaliser, publier et suivre des contenus pour la presse, le web et les réseaux.",
       },
     ],
     forWho: ["Jeunes passionnés d’image", "Communicants et entrepreneurs", "Futurs créateurs de contenu"],
   },
   {
-    slug: "comptabilite",
-    number: 2,
-    title: "Comptabilité",
-    icon: "calculator",
-    photo: "1554224155-6726b3ff858f",
-    short: "Gestion de trésorerie, comptabilité des entreprises, OHADA révisé.",
-    intro:
-      "Le domaine Comptabilité prépare à tenir les comptes d’une entreprise et à suivre sa trésorerie, selon le référentiel comptable OHADA révisé en vigueur en République démocratique du Congo.",
-    items: [
-      {
-        title: "Gestion de trésorerie",
-        text: "Suivre les entrées et sorties d’argent, anticiper les besoins et sécuriser la vie de l’entreprise.",
-      },
-      {
-        title: "Comptabilité des entreprises",
-        text: "Enregistrer les opérations, tenir les journaux et produire les états financiers.",
-      },
-      {
-        title: "OHADA révisé",
-        text: "Appliquer le système comptable de l’espace OHADA dans la pratique quotidienne.",
-      },
-    ],
-    forWho: ["Assistants comptables et gestionnaires", "Entrepreneurs et commerçants", "Étudiants en gestion"],
-  },
-  {
-    slug: "langue",
-    number: 3,
-    title: "Langue",
-    icon: "language",
-    photo: "1739301674006-75fe9653368f",
-    short: "Anglais.",
-    intro:
-      "La formation en anglais développe l’expression à l’oral et à l’écrit pour travailler, voyager, étudier et communiquer avec des partenaires du monde entier.",
-    items: [
-      {
-        title: "Anglais",
-        text: "Comprendre, parler et écrire l’anglais dans les situations professionnelles de tous les jours.",
-      },
-    ],
-    forWho: ["Professionnels et entrepreneurs", "Étudiants", "Toute personne qui souhaite s’ouvrir à l’international"],
-  },
-  {
     slug: "soft-skills",
+    group: "pro",
     number: 4,
     title: "Soft skills",
     icon: "users",
     photo: "1758518730083-4c12527b6742",
-    short: "Management et leadership, assistant administratif et finance.",
+    short: "Leadership, prise de parole en public, esprit d’équipe, gestion du temps et culture professionnelle.",
     intro:
-      "Le domaine Soft skills développe les compétences humaines et organisationnelles recherchées par les employeurs : diriger une équipe, communiquer, organiser et assister la gestion administrative et financière.",
+      "Le domaine Soft skills développe les compétences humaines et organisationnelles recherchées par les employeurs : diriger une équipe, communiquer, s’organiser et assister la gestion administrative et financière.",
     items: [
-      {
-        title: "Management et leadership",
-        text: "Animer une équipe, prendre des décisions et inspirer ceux qui vous entourent.",
-      },
+      { title: "Leadership et management", text: "Animer une équipe, prendre des décisions et inspirer ceux qui vous entourent." },
+      { title: "Prise de parole en public", text: "S’exprimer avec assurance devant un groupe, une équipe ou un client." },
+      { title: "Esprit d’équipe et gestion du temps", text: "Travailler avec les autres et organiser ses priorités avec méthode." },
+      { title: "Culture professionnelle", text: "Les codes, les attitudes et les bonnes pratiques du monde du travail." },
       {
         title: "Assistant administratif et finance",
         text: "Organiser le travail d’un service, gérer les documents et appuyer les tâches administratives et financières.",
@@ -154,32 +173,33 @@ export const COURSES: Course[] = [
     forWho: ["Futurs managers et chefs d’équipe", "Assistants et secrétaires", "Jeunes diplômés en recherche d’emploi"],
   },
   {
-    slug: "informatique",
+    slug: "comptabilite",
+    group: "pro",
     number: 5,
-    title: "Informatique",
-    icon: "laptop",
-    photo: "1526253038957-bce54e05968e",
-    short: "Bureautique, réseaux, développement web et mobile.",
+    title: "Comptabilité et gestion des entreprises",
+    icon: "calculator",
+    photo: "1554224155-6726b3ff858f",
+    short: "Tenue comptable, gestion financière, élaboration de projets, pilotage administratif, trésorerie et OHADA.",
     intro:
-      "Le domaine Informatique couvre les outils du quotidien professionnel, l’installation de réseaux et la création de sites web et d’applications mobiles.",
+      "Cette formation prépare à tenir les comptes d’une entreprise, à suivre sa trésorerie et à piloter sa gestion, selon le référentiel comptable OHADA en vigueur en République démocratique du Congo.",
     items: [
+      { title: "Tenue comptable", text: "Enregistrer les opérations, tenir les journaux et produire les états financiers." },
+      { title: "Gestion financière", text: "Analyser la santé financière d’une entreprise et éclairer les décisions de gestion." },
       {
-        title: "Bureautique",
-        text: "Traitement de texte, tableur, présentations : devenir efficace sur les outils de bureau.",
+        title: "Élaboration de projets et pilotage administratif",
+        text: "Monter un projet, le budgétiser et en suivre la mise en œuvre au quotidien.",
       },
       {
-        title: "Réseaux",
-        text: "Comprendre, installer et dépanner un réseau informatique d’entreprise.",
+        title: "Gestion de trésorerie",
+        text: "Suivre les entrées et sorties d’argent, anticiper les besoins et sécuriser la vie de l’entreprise.",
       },
-      {
-        title: "Développement web / mobile",
-        text: "Concevoir des sites web et des applications mobiles, de l’idée à la mise en ligne.",
-      },
+      { title: "OHADA", text: "Appliquer le système comptable de l’espace OHADA dans la pratique quotidienne." },
     ],
-    forWho: ["Débutants en informatique", "Futurs développeurs et techniciens", "Employés qui veulent gagner en efficacité"],
+    forWho: ["Assistants comptables et gestionnaires", "Entrepreneurs et commerçants", "Étudiants en gestion"],
   },
   {
     slug: "fiscalite",
+    group: "pro",
     number: 6,
     title: "Fiscalité",
     icon: "scale",
@@ -199,7 +219,90 @@ export const COURSES: Course[] = [
     ],
     forWho: ["Gestionnaires et comptables", "Responsables du personnel", "Chefs d’entreprise"],
   },
+  {
+    slug: "coupe-couture",
+    group: "metiers",
+    number: 7,
+    title: "Coupe et couture",
+    icon: "scissors",
+    photo: "",
+    short: "Modélisme, confection, coupe et création d’atelier.",
+    intro:
+      "Apprenez le métier de la couture, du patron à la pièce finie, et découvrez comment créer votre propre atelier.",
+    items: [
+      { title: "Modélisme", text: "Dessiner et construire les patrons à partir d’un modèle." },
+      { title: "Confection", text: "Assembler et finir des vêtements avec les techniques du métier." },
+      { title: "Coupe", text: "Découper les tissus avec précision, en limitant les pertes." },
+      { title: "Création d’atelier", text: "Les bases pour installer et lancer son propre atelier de couture." },
+    ],
+    forWho: ["Personnes souhaitant apprendre un métier", "Futurs entrepreneurs de la mode", "Couturiers à perfectionner"],
+  },
+  {
+    slug: "agro-industriel",
+    group: "metiers",
+    number: 8,
+    title: "Agro-industriel",
+    icon: "sprout",
+    photo: "",
+    short: "Agriculture moderne, agro-business et transformation agroalimentaire.",
+    intro:
+      "Cette formation fait le lien entre la production agricole et l’entreprise : cultiver avec des méthodes modernes, faire de l’agriculture une activité rentable et transformer les produits.",
+    items: [
+      { title: "Agriculture moderne", text: "Des méthodes de culture modernes pour produire mieux et plus durablement." },
+      { title: "Agro-business", text: "Faire de l’activité agricole une entreprise rentable et bien gérée." },
+      { title: "Transformation agroalimentaire", text: "Transformer et conditionner les produits agricoles pour leur donner de la valeur." },
+    ],
+    forWho: ["Agriculteurs et éleveurs", "Futurs entrepreneurs agricoles", "Porteurs de projets agroalimentaires"],
+  },
+  {
+    slug: "make-up",
+    group: "metiers",
+    number: 9,
+    title: "Make-up",
+    icon: "brush",
+    photo: "",
+    short: "Pose de perruque, maquillage simple et maquillage de mariée.",
+    intro: "Une formation pratique aux métiers du maquillage et de la mise en beauté, pour le quotidien comme pour les grandes occasions.",
+    items: [
+      { title: "Pose de perruque", text: "Poser et ajuster une perruque avec un rendu naturel." },
+      { title: "Maquillage simple", text: "Les bases du maquillage de tous les jours." },
+      { title: "Maquillage de mariée", text: "Préparer et réaliser le maquillage d’une mariée pour le grand jour." },
+    ],
+    forWho: ["Passionnés de beauté", "Futures maquilleuses professionnelles", "Entrepreneurs de la beauté"],
+  },
+  {
+    slug: "esthetique",
+    group: "metiers",
+    number: 10,
+    title: "Esthétique",
+    icon: "sparkles",
+    photo: "",
+    short: "Soins de beauté et de bien-être : formez-vous aux métiers de l’esthétique.",
+    intro: "Formez-vous aux métiers de l’esthétique pour proposer des soins de beauté et de bien-être.",
+    items: [
+      { title: "Soins de beauté", text: "Les gestes et les techniques des soins esthétiques." },
+      { title: "Soins de bien-être", text: "Accueillir et prendre soin d’une clientèle dans un cadre de détente." },
+    ],
+    forWho: ["Personnes souhaitant se reconvertir", "Futurs esthéticiens", "Entrepreneurs du bien-être"],
+  },
+  {
+    slug: "electricite",
+    group: "metiers",
+    number: 11,
+    title: "Électricité",
+    icon: "zap",
+    photo: "",
+    short: "Installation et maintenance électrique : un métier technique très demandé.",
+    intro: "Apprenez un métier technique très demandé : installer et entretenir des équipements électriques en toute sécurité.",
+    items: [
+      { title: "Installation électrique", text: "Poser et raccorder une installation électrique." },
+      { title: "Maintenance électrique", text: "Diagnostiquer et dépanner les pannes pour garder les installations en état." },
+    ],
+    forWho: ["Personnes souhaitant apprendre un métier technique", "Futurs électriciens", "Techniciens à perfectionner"],
+  },
 ];
+
+export const COURSE_COUNT = COURSES.length;
 
 export const MISSION_POINTS = [
   {
@@ -217,7 +320,7 @@ export const MISSION_POINTS = [
 ];
 
 /**
- * Informations pratiques par formation (clé = slug : media, comptabilite, langue, soft-skills, informatique, fiscalite).
+ * Informations pratiques par formation (clé = slug : langue, informatique, media, soft-skills, comptabilite, fiscalite, coupe-couture, agro-industriel, make-up, esthetique, electricite).
  * Rien ne s'affiche tant qu'un champ n'est pas renseigné. Exemple :
  *   comptabilite: { duration: "3 mois", schedule: "Lundi, mercredi, vendredi · 14h-17h", level: "Débutant", nextStart: "5 janvier 2027" }
  */
@@ -250,7 +353,7 @@ export const WHY_US = [
 ];
 
 export const JOURNEY = [
-  { title: "Choisir", text: "Parcourez les six domaines et repérez la formation qui correspond à votre projet." },
+  { title: "Choisir", text: "Parcourez nos formations et repérez celle qui correspond à votre projet." },
   { title: "S’inscrire", text: "Remplissez le formulaire en ligne ou passez à l’accueil avec votre dossier." },
   { title: "Se former", text: "Suivez les cours, pratiquez avec vos formateurs et faites-vous évaluer." },
   { title: "Obtenir son brevet", text: "Recevez votre brevet de formation et avancez dans votre vie professionnelle." },
@@ -318,7 +421,7 @@ export const FAQS = [
   },
   {
     q: "Quelles formations proposez-vous ?",
-    a: "Six domaines : média, comptabilité, langue (anglais), soft skills, informatique et fiscalité. Chaque domaine regroupe plusieurs parcours pratiques.",
+    a: "Onze filières : langue anglaise, informatique, multimédia, soft skills, comptabilité et gestion, fiscalité, puis cinq métiers et savoir-faire (coupe et couture, agro-industriel, make-up, esthétique, électricité). Chaque filière regroupe plusieurs parcours pratiques.",
   },
   {
     q: "Les formations donnent-elles droit à une attestation ?",

@@ -2,6 +2,7 @@ import { usePageTitle } from "@/lib/usePageTitle";
 import { ArrowRight, Award, BadgeCheck, BookOpen, CheckCircle2, GraduationCap, Heart, Target, Wallet, ClipboardCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 
+import { CourseIcon } from "@/components/site/CourseIcon";
 import { Cta } from "@/components/site/Cta";
 import { Gallery } from "@/components/site/Gallery";
 import { CourseCard } from "@/components/site/CourseCard";
@@ -10,7 +11,7 @@ import { TeamSection } from "@/components/site/TeamSection";
 import { TestimonialsSection } from "@/components/site/TestimonialsSection";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import { COURSES, FAQS, JOURNEY, MISSION_POINTS, PHOTOS, SITE, STATS, WHY_US } from "@/data/site";
+import { COURSE_GROUPS, COURSES, FAQS, JOURNEY, MISSION_POINTS, PHOTOS, SITE, STATS, WHY_US } from "@/data/site";
 
 const missionIcons = [Target, Heart, BookOpen];
 const whyIcons = [BookOpen, Wallet, ClipboardCheck, Award];
@@ -91,7 +92,7 @@ export default function Home() {
           {(STATS.length >= 3
             ? STATS.slice(0, 4)
             : [
-                ["6", "domaines de formation"],
+                [String(COURSES.length), "filières de formation"],
                 ["Certifié", "brevet de formation"],
                 [SITE.inscription, "inscription ouverte"],
                 ["Lubumbashi", "quartier Kalubwe"],
@@ -111,7 +112,7 @@ export default function Home() {
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
               <p className="section-kicker">Nos formations</p>
-              <h2 className="section-title mt-3">Six domaines pour développer vos compétences</h2>
+              <h2 className="section-title mt-3">11 filières pour développer vos compétences</h2>
               <p className="section-copy mt-4 max-w-2xl">
                 Des formations professionnelles et pratiques, pensées pour répondre aux besoins du marché de l’emploi.
               </p>
@@ -123,9 +124,29 @@ export default function Home() {
             </Button>
           </div>
           <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {COURSES.map((course) => (
+            {COURSES.filter((course) => course.group === "pro").map((course) => (
               <CourseCard course={course} key={course.slug} />
             ))}
+          </div>
+
+          <div className="mt-12 rounded-3xl border bg-muted p-6 sm:p-8">
+            <p className="section-kicker">{COURSE_GROUPS[1].label}</p>
+            <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-navy">Apprenez un métier concret</h3>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+              {COURSES.filter((course) => course.group === "metiers").map((course) => (
+                <Link
+                  className="group rounded-2xl border bg-white p-5 transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(10,44,94,0.12)]"
+                  key={course.slug}
+                  to={`/formations/${course.slug}`}
+                >
+                  <span className="grid size-11 place-items-center rounded-xl bg-orange/15 text-orange-dark">
+                    <CourseIcon className="size-5" name={course.icon} />
+                  </span>
+                  <p className="mt-3 font-extrabold text-navy">{course.title}</p>
+                  <p className="mt-1 line-clamp-3 text-sm leading-5 text-muted-foreground">{course.short}</p>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -260,7 +281,7 @@ export default function Home() {
               {[
                 "Formations professionnelles, pratiques et concrètes",
                 "Parcours orientés vers les réalités du monde du travail",
-                "Six domaines : média, comptabilité, langue, soft skills, informatique, fiscalité",
+                `${COURSES.length} filières : formations professionnelles et métiers du savoir-faire`,
                 "Brevet de formation certifié à la clé",
               ].map((item) => (
                 <li className="flex items-center gap-3 font-bold text-navy/85" key={item}>

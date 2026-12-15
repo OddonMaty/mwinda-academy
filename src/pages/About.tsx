@@ -36,13 +36,14 @@ export default function About() {
             <h2 className="section-title mt-3">Mwinda Academy, la branche formation de Mwinda Global Holding</h2>
             <div className="section-copy mt-5 space-y-4">
               <p>
-                Mwinda Academy propose des formations professionnelles et du renforcement de capacité à Lubumbashi. Notre
-                mission est de contribuer au développement des compétences, à la formation de la jeunesse et à la préparation de
-                professionnels capables de répondre aux exigences du marché de l’emploi.
+                Mwinda Academy Professionnel est la structure de formation de {SITE.holding}. Elle développe les compétences
+                techniques, administratives, entrepreneuriales et pratiques des apprenants, en réponse aux besoins du marché du
+                travail, à Lubumbashi.
               </p>
               <p>
                 Mwinda Academy est une marque de {SITE.holding}, société de droit congolais fondée en mai 2026. Le groupe a pour
-                devise : « Bâtir aujourd’hui les fondations d’un développement durable pour demain. »
+                devise : « Bâtir aujourd’hui les fondations d’un développement durable pour demain. » À Lubumbashi, il
+                exerce aussi dans l’import-export, le fret aérien et la vente de billets d’avion.
               </p>
             </div>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">

@@ -25,9 +25,18 @@ export default function Contact() {
       icon: Phone,
       label: "Téléphone / WhatsApp",
       content: (
-        <a className="hover:text-primary" href={SITE.phoneTel}>
-          {SITE.phoneDisplay}
-        </a>
+        <>
+          <a className="hover:text-primary" href={SITE.phoneTel}>
+            {SITE.phoneDisplay}
+          </a>
+          <br />
+          <span className="text-sm font-semibold text-muted-foreground">
+            Inscriptions :{" "}
+            <a className="font-bold text-navy hover:text-primary" href={SITE.inscriptionPhoneTel}>
+              {SITE.inscriptionPhoneDisplay}
+            </a>
+          </span>
+        </>
       ),
     },
     {

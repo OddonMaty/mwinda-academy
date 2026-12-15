@@ -17,7 +17,9 @@ export default function FormationDetail() {
   usePageTitle(course ? `Formation ${course.title}` : undefined, course?.short);
   if (!course) return <Navigate replace to="/formations" />;
 
-  const others = COURSES.filter((c) => c.slug !== course.slug).slice(0, 3);
+  const others = COURSES.filter((c) => c.slug !== course.slug)
+    .sort((a, b) => Number(b.group === course.group) - Number(a.group === course.group))
+    .slice(0, 3);
   const info = COURSE_INFO[course.slug];
   const infoRows = (
     [

@@ -97,7 +97,11 @@ export function Footer() {
             </li>
             <li className="flex gap-2.5">
               <Phone className="mt-0.5 size-4 shrink-0 text-orange" />
-              <a className="hover:text-white" href={SITE.phoneTel}>{SITE.phoneDisplay}</a>
+              <span>
+                <a className="hover:text-white" href={SITE.phoneTel}>{SITE.phoneDisplay}</a>
+                <br />
+                Inscriptions : <a className="hover:text-white" href={SITE.inscriptionPhoneTel}>{SITE.inscriptionPhoneDisplay}</a>
+              </span>
             </li>
             <li className="flex gap-2.5">
               <Mail className="mt-0.5 size-4 shrink-0 text-orange" />
@@ -109,7 +113,9 @@ export function Footer() {
 
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-3 px-5 py-5 text-xs text-white/45 sm:px-8 lg:flex-row">
-          <p>© 2026 {SITE.name} — {SITE.holding}. Tous droits réservés.</p>
+          <p>
+            © 2026 {SITE.name} — {SITE.holding} · RCCM CD/KNG/RCCM/26-B-01888 · ID.NAT 01-F4300N00001W · NIF A2623093F
+          </p>
           <p>
             Photos : Unsplash — {PHOTO_CREDITS.join(", ")}.
           </p>

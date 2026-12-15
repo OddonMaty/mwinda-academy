@@ -6,7 +6,7 @@ import { CourseCard } from "@/components/site/CourseCard";
 import { Cta } from "@/components/site/Cta";
 import { PageHero } from "@/components/site/PageHero";
 import { Button } from "@/components/ui/button";
-import { COURSES, PHOTOS, SITE, whatsappLink } from "@/data/site";
+import { COURSE_GROUPS, COURSES, PHOTOS, SITE, whatsappLink } from "@/data/site";
 import { cn } from "@/lib/utils";
 import { usePageTitle } from "@/lib/usePageTitle";
 
@@ -17,14 +17,14 @@ const normalize = (text: string) =>
     .replace(/[\u0300-\u036f]/g, "");
 
 export default function Formations() {
-  usePageTitle("Nos formations", "Les six domaines de formation de Mwinda Academy à Lubumbashi : média, comptabilité, langue, soft skills, informatique et fiscalité.");
+  usePageTitle("Nos formations", "Les 11 filières de Mwinda Academy à Lubumbashi : anglais, informatique, multimédia, soft skills, comptabilité, fiscalité, couture, agro-industriel, make-up, esthétique et électricité.");
   const [query, setQuery] = useState("");
   const [domain, setDomain] = useState("all");
 
   const results = useMemo(() => {
     const q = normalize(query.trim());
     return COURSES.filter((course) => {
-      if (domain !== "all" && course.slug !== domain) return false;
+      if (domain !== "all" && course.group !== domain) return false;
       if (!q) return true;
       const haystack = normalize(
         [course.title, course.short, course.intro, ...course.items.flatMap((item) => [item.title, item.text])].join(" "),
@@ -41,7 +41,7 @@ export default function Formations() {
         crumbs={[{ label: "Accueil", to: "/" }, { label: "Formations" }]}
         kicker="Nos formations"
         photoId={PHOTOS.workshop}
-        text={`Six domaines, des parcours pratiques et un brevet de formation certifié. Inscription ouverte à ${SITE.inscription}.`}
+        text={`${COURSES.length} filières, des parcours pratiques et un brevet de formation certifié. Inscription ouverte à ${SITE.inscription}.`}
         title="Choisissez la formation qui vous ressemble"
       />
       <section className="section-space">
@@ -53,7 +53,7 @@ export default function Formations() {
                 aria-label="Rechercher une formation"
                 className="h-12 w-full rounded-xl border border-input bg-white pl-12 pr-11 text-base outline-none transition placeholder:text-muted-foreground/80 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/30 md:text-sm"
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Rechercher : anglais, comptabilité, réseaux…"
+                placeholder="Rechercher : anglais, couture, électricité…"
                 type="search"
                 value={query}
               />
@@ -69,20 +69,20 @@ export default function Formations() {
               )}
             </div>
             <div className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
-              {[{ slug: "all", title: "Tous" }, ...COURSES].map((item) => (
+              {[{ key: "all", label: "Toutes" }, ...COURSE_GROUPS].map((item) => (
                 <button
-                  aria-pressed={domain === item.slug}
+                  aria-pressed={domain === item.key}
                   className={cn(
                     "shrink-0 rounded-full border px-4 py-2 text-sm font-bold transition",
-                    domain === item.slug
+                    domain === item.key
                       ? "border-primary bg-primary text-white"
                       : "border-input bg-white text-navy hover:border-primary hover:text-primary",
                   )}
-                  key={item.slug}
-                  onClick={() => setDomain(item.slug)}
+                  key={item.key}
+                  onClick={() => setDomain(item.key)}
                   type="button"
                 >
-                  {item.title}
+                  {item.label}
                 </button>
               ))}
             </div>

@@ -34,7 +34,8 @@ export default function Inscription() {
           <Card className="p-6 sm:p-9 lg:self-start">
             <CardContent className="px-0">
               <h2 className="text-2xl font-extrabold tracking-tight text-navy">Formulaire d’inscription</h2>
-              <p className="mb-7 mt-2 text-sm text-muted-foreground">Les champs sont simples : nom, téléphone et formation souhaitée.</p>
+              <p className="mb-7 mt-2 text-sm text-muted-foreground">Les champs sont simples : nom, téléphone et formation souhaitée. Vous préférez appeler ? Numéro d’inscription :{" "}
+                <a className="font-bold text-primary hover:underline" href={SITE.inscriptionPhoneTel}>{SITE.inscriptionPhoneDisplay}</a>.</p>
               <RegistrationForm defaultFormation={defaultFormation} key={defaultFormation} mode="inscription" />
             </CardContent>
           </Card>
