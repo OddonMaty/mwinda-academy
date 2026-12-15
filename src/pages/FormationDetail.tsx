@@ -92,7 +92,7 @@ export default function FormationDetail() {
                   <CardTitle>Votre formateur</CardTitle>
                 </CardHeader>
                 <CardContent className="flex items-center gap-4">
-                  <span className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-full bg-gradient-to-br from-primary to-orange/80 text-xl font-extrabold text-white">
+                  <span className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-full bg-white text-xl font-extrabold text-primary ring-2 ring-border">
                     {trainerImage ? (
                       <img alt={trainer.name} className="size-full object-cover object-top" loading="lazy" src={trainerImage} />
                     ) : (

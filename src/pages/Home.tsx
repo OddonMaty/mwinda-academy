@@ -8,7 +8,6 @@ import { NewsCard } from "@/components/site/NewsCard";
 import { Gallery } from "@/components/site/Gallery";
 import { CourseCard } from "@/components/site/CourseCard";
 import { Photo } from "@/components/site/Photo";
-import { TeamSection } from "@/components/site/TeamSection";
 import { TestimonialsSection } from "@/components/site/TestimonialsSection";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
@@ -266,8 +265,6 @@ export default function Home() {
       </section>
 
       <Gallery />
-
-      <TeamSection />
 
       {/* CERTIFICATION */}
       <section className="section-space bg-muted">
