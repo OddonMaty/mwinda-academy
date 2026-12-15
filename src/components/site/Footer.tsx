@@ -2,7 +2,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import logo from "@/assets/logo-mwinda-academy.png";
-import { COURSES, PHOTO_CREDITS, SITE } from "@/data/site";
+import { COURSES, SITE } from "@/data/site";
 
 function XIcon({ className }: { className?: string }) {
   return (
@@ -34,7 +34,7 @@ function InstagramIcon({ className }: { className?: string }) {
 export function Footer() {
   return (
     <footer className="bg-[#071f45] text-white">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:grid-cols-2 sm:px-8 lg:grid-cols-[1.1fr_.8fr_1.6fr_1.1fr]">
         <div>
           <Link className="inline-block rounded-xl bg-white p-2" to="/">
             <img alt="Mwinda Academy" className="h-14 w-auto" src={logo} />
@@ -77,7 +77,7 @@ export function Footer() {
 
         <div>
           <p className="font-extrabold">Nos formations</p>
-          <div className="mt-4 flex flex-col gap-3 text-sm text-white/65">
+          <div className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2.5 text-sm text-white/65 min-[480px]:grid-cols-2">
             {COURSES.map((course) => (
               <Link className="hover:text-white" key={course.slug} to={`/formations/${course.slug}`}>
                 {course.title}
@@ -118,7 +118,7 @@ export function Footer() {
             © 2026 {SITE.name} — {SITE.holding} · RCCM CD/KNG/RCCM/26-B-01888 · ID.NAT 01-F4300N00001W · NIF A2623093F
           </p>
           <p>
-            Photos : Unsplash — {PHOTO_CREDITS.join(", ")}.
+            Photos : Unsplash.
           </p>
         </div>
       </div>

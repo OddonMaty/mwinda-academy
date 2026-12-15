@@ -26,27 +26,16 @@ export function photo(id: string, width = 1200) {
 }
 
 export const PHOTOS = {
-  graduateHero: "1763673404757-e6dfe627941b",
+  graduateHero: "1633734973050-d6499a977c17",
   auditorium: "1769905226600-1d447fe7d020",
-  blueGraduates: "1761781342506-821be95168c5",
-  throwCaps: "1785052335692-ee4d5aff9903",
-  womanGown: "1623461487986-9400110de28e",
-  classroom: "1778489769184-45868633c527",
-  workshop: "1723987135977-ae935608939e",
-  team: "1758691737568-a1572060ce5a",
-  laptopSmile: "1651796704084-a115817945b2",
+  blueGraduates: "1627556704283-452301a45fd0",
+  throwCaps: "1777706889317-e66ae3578464",
+  womanGown: "1686213011642-b25f94b95b96",
+  classroom: "1758270705067-0d7edee57af0",
+  workshop: "1744808336885-c6b2425c3f1e",
+  team: "1739298061740-5ed03045b280",
+  laptopSmile: "1758876202726-bdb6c1272152",
 };
-
-export const PHOTO_CREDITS = [
-  "Patrick Otim",
-  "Blessfield John",
-  "Ethan Gowans",
-  "Nachristos",
-  "X (@disruptxn)",
-  "Ninthgrid",
-  "Hassan Ouajbir",
-  "Vitaly Gariev",
-];
 
 export type CourseIconName =
   | "camera"
@@ -88,7 +77,7 @@ export const COURSES: Course[] = [
     number: 1,
     title: "Langue anglaise",
     icon: "language",
-    photo: "1739301674006-75fe9653368f",
+    photo: "1758270704840-0ac001215b55",
     short: "Quatre modules : communication orale, communication écrite, anglais des affaires et préparation aux entretiens.",
     intro:
       "La formation en anglais développe l’expression à l’oral et à l’écrit pour travailler, voyager, étudier et communiquer avec des partenaires du monde entier.",
@@ -106,7 +95,7 @@ export const COURSES: Course[] = [
     number: 2,
     title: "Informatique",
     icon: "laptop",
-    photo: "1526253038957-bce54e05968e",
+    photo: "1528901166007-3784c7dd3653",
     short: "Bureautique professionnelle, administration de systèmes, réseaux, développement web et mobile.",
     intro:
       "Le domaine Informatique couvre les outils du quotidien professionnel, l’administration de systèmes et de réseaux, et la création de sites web et d’applications mobiles.",
@@ -130,7 +119,7 @@ export const COURSES: Course[] = [
     number: 3,
     title: "Multimédia",
     icon: "camera",
-    photo: "1662078520028-a788a467b971",
+    photo: "1694175271713-a6e2cc378980",
     short: "Création visuelle, community management, production et gestion de contenus médias.",
     intro:
       "Le domaine Multimédia forme aux métiers de l’image et du contenu : concevoir des visuels, animer la communication sur les réseaux sociaux et produire des contenus pour les médias.",
@@ -156,7 +145,7 @@ export const COURSES: Course[] = [
     number: 4,
     title: "Soft skills",
     icon: "users",
-    photo: "1758518730083-4c12527b6742",
+    photo: "1787647561912-660e537b0c65",
     short: "Leadership, prise de parole en public, esprit d’équipe, gestion du temps et culture professionnelle.",
     intro:
       "Le domaine Soft skills développe les compétences humaines et organisationnelles recherchées par les employeurs : diriger une équipe, communiquer, s’organiser et assister la gestion administrative et financière.",
@@ -178,7 +167,7 @@ export const COURSES: Course[] = [
     number: 5,
     title: "Comptabilité et gestion des entreprises",
     icon: "calculator",
-    photo: "1554224155-6726b3ff858f",
+    photo: "1637856794303-d864ce316444",
     short: "Tenue comptable, gestion financière, élaboration de projets, pilotage administratif, trésorerie et OHADA.",
     intro:
       "Cette formation prépare à tenir les comptes d’une entreprise, à suivre sa trésorerie et à piloter sa gestion, selon le référentiel comptable OHADA en vigueur en République démocratique du Congo.",
@@ -203,7 +192,7 @@ export const COURSES: Course[] = [
     number: 6,
     title: "Fiscalité",
     icon: "scale",
-    photo: "1779729686198-117c1307894d",
+    photo: "1573167101669-476636b96cea",
     short: "Fiscalité et gestion de ressources humaines.",
     intro:
       "Le domaine Fiscalité et gestion de ressources humaines donne les repères pour comprendre les obligations fiscales d’une entreprise et gérer son personnel en toute conformité.",
@@ -225,7 +214,7 @@ export const COURSES: Course[] = [
     number: 7,
     title: "Coupe et couture",
     icon: "scissors",
-    photo: "",
+    photo: "1744808336885-c6b2425c3f1e",
     short: "Modélisme, confection, coupe et création d’atelier.",
     intro:
       "Apprenez le métier de la couture, du patron à la pièce finie, et découvrez comment créer votre propre atelier.",

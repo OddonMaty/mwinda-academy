@@ -257,9 +257,9 @@ export default function Home() {
           </div>
           <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4 md:grid-rows-2 md:gap-5">
             <Photo alt="Diplômés réunis dans un amphithéâtre" className="col-span-2 row-span-2 min-h-72 rounded-3xl md:min-h-[26rem]" id={PHOTOS.auditorium} width={1000} />
-            <Photo alt="Étudiants qui lancent leur toque en l’air" className="min-h-40 rounded-3xl" id={PHOTOS.throwCaps} width={600} />
+            <Photo alt="Diplômé souriant en toge" className="min-h-40 rounded-3xl" id={PHOTOS.throwCaps} width={600} />
             <Photo alt="Diplômée en toge" className="min-h-40 rounded-3xl" id={PHOTOS.womanGown} width={600} />
-            <Photo alt="Diplômés en toges bleues assis ensemble" className="col-span-2 min-h-40 rounded-3xl" id={PHOTOS.blueGraduates} width={900} />
+            <Photo alt="Diplômés en toges noires réunis" className="col-span-2 min-h-40 rounded-3xl" id={PHOTOS.blueGraduates} width={900} />
           </div>
         </div>
       </section>
