@@ -46,12 +46,14 @@ const partnerFiles = import.meta.glob("../assets/partenaires/*.{jpg,jpeg,png,web
 
 export function partnerLogo(file?: string) {
   if (!file) return undefined;
+  if (file.startsWith("db:")) return file;
   const key = Object.keys(partnerFiles).find((k) => k.endsWith(`/${file}`));
   return key ? partnerFiles[key] : undefined;
 }
 
 export function alumniPhoto(file?: string) {
   if (!file) return undefined;
+  if (file.startsWith("db:")) return file;
   const key = Object.keys(files).find((k) => k.endsWith(`/${file}`));
   return key ? files[key] : undefined;
 }

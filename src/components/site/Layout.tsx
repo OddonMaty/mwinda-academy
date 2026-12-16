@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 
 import { FloatingActions } from "@/components/site/FloatingActions";
@@ -7,9 +8,23 @@ import { Header } from "@/components/site/Header";
 import { RevealOnScroll } from "@/components/site/RevealOnScroll";
 import { ScrollProgress } from "@/components/site/ScrollProgress";
 import { ScrollToTop } from "@/components/site/ScrollToTop";
+import { refreshContent } from "@/lib/content";
+import { useContentVersion } from "@/lib/useContent";
 
 export function Layout() {
   const { pathname } = useLocation();
+  const version = useContentVersion();
+
+  useEffect(() => {
+    void refreshContent();
+    const onVisible = () => document.visibilityState === "visible" && void refreshContent();
+    document.addEventListener("visibilitychange", onVisible);
+    const timer = window.setInterval(() => void refreshContent(), 5 * 60 * 1000);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisible);
+      window.clearInterval(timer);
+    };
+  }, []);
   return (
     <div className="min-h-screen overflow-x-clip bg-white pb-16 md:pb-0">
       <a
@@ -23,7 +38,7 @@ export function Layout() {
       <RevealOnScroll />
       <Header />
       <main id="contenu" tabIndex={-1}>
-        <div className="page-enter" key={pathname}>
+        <div className="page-enter" key={`${pathname}-${version}`}>
           <Outlet />
         </div>
       </main>

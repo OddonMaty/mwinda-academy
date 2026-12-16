@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { COURSES, whatsappLink } from "@/data/site";
+import { apiInsert } from "@/lib/api";
 
 type Props = {
   mode: "inscription" | "contact";
@@ -68,6 +69,13 @@ export function RegistrationForm({ mode, defaultFormation = "" }: Props) {
       formation ? `Formation : ${formation}` : "",
       message.trim() ? `Message : ${message.trim()}` : "",
     ].filter(Boolean);
+    // enregistrement dans l'espace admin (silencieux : l'envoi WhatsApp reste la voie principale)
+    void apiInsert("registrations", {
+      full_name: name.trim().slice(0, 120),
+      phone: phone.trim().slice(0, 30),
+      course: (formation || (isInscription ? "Non précisée" : "Contact")).slice(0, 120),
+      message: ((isInscription ? "" : "[Contact] ") + message.trim()).trim().slice(0, 1000) || null,
+    });
     window.open(whatsappLink(lines.join("\n")), "_blank", "noopener");
     setSent(true);
   };

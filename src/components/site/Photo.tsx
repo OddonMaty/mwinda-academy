@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import { cn } from "@/lib/utils";
 import { localPhoto, photo } from "@/data/site";
+import { isDbImage, useImageSrc } from "@/components/site/SmartImg";
 
 type PhotoProps = {
   id: string;
@@ -18,9 +19,10 @@ type PhotoProps = {
  */
 export function Photo({ id, alt, width = 1200, className, imgClassName, priority }: PhotoProps) {
   const [stage, setStage] = useState<"local" | "remote" | "failed">("local");
+  const dbSrc = useImageSrc(isDbImage(id) ? id : undefined);
   return (
     <div className={cn("relative overflow-hidden bg-gradient-to-br from-primary via-sky to-orange/80", className)}>
-      {stage !== "failed" && id && (
+      {stage !== "failed" && id && (!isDbImage(id) || dbSrc) && (
         <img
           alt={alt}
           className={cn("absolute inset-0 h-full w-full object-cover", imgClassName)}
@@ -29,7 +31,7 @@ export function Photo({ id, alt, width = 1200, className, imgClassName, priority
           loading={priority ? "eager" : "lazy"}
           onError={() => setStage((current) => (current === "local" ? "remote" : "failed"))}
           referrerPolicy="no-referrer"
-          src={stage === "local" ? localPhoto(id) : photo(id, width)}
+          src={isDbImage(id) ? dbSrc : stage === "local" ? localPhoto(id) : photo(id, width)}
         />
       )}
     </div>

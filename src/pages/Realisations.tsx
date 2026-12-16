@@ -11,6 +11,7 @@ import { TeamSection } from "@/components/site/TeamSection";
 import { TestimonialsSection } from "@/components/site/TestimonialsSection";
 import { Button } from "@/components/ui/button";
 import { NEWS, sortedNews } from "@/data/news";
+import { SmartImg } from "@/components/site/SmartImg";
 import { ALUMNI, PARTNERS, PROMOTIONS, alumniPhoto, partnerLogo } from "@/data/realisations";
 import { ACADEMY_VALUES, COURSES, JOURNEY, PHOTOS, STATS } from "@/data/site";
 import { TRAINERS } from "@/data/team";
@@ -109,7 +110,7 @@ export default function Realisations() {
                   const src = alumniPhoto(promotion.photo);
                   return (
                     <figure className="overflow-hidden rounded-2xl border bg-white" key={promotion.title}>
-                      {src && <img alt={promotion.title} className="aspect-[4/3] w-full object-cover" loading="lazy" src={src} />}
+                      {src && <SmartImg alt={promotion.title} className="aspect-[4/3] w-full object-cover" loading="lazy" src={src} />}
                       <figcaption className="p-5">
                         <p className="font-extrabold text-navy">{promotion.title}</p>
                         {promotion.date && <p className="mt-1 text-xs font-bold text-orange-dark">{promotion.date}</p>}
@@ -203,7 +204,7 @@ export default function Realisations() {
               {PARTNERS.map((partner) => {
                 const logo = partnerLogo(partner.logo);
                 const content = logo ? (
-                  <img alt={partner.name} className="h-12 w-auto max-w-[9rem] object-contain grayscale transition hover:grayscale-0" loading="lazy" src={logo} />
+                  <SmartImg alt={partner.name} className="h-12 w-auto max-w-[9rem] object-contain grayscale transition hover:grayscale-0" loading="lazy" src={logo} />
                 ) : (
                   <span className="text-lg font-extrabold text-navy/70">{partner.name}</span>
                 );

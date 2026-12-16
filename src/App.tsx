@@ -1,3 +1,4 @@
+import { Suspense, lazy } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 import { Layout } from "@/components/site/Layout";
@@ -13,10 +14,13 @@ import { Conditions, Confidentialite, MentionsLegales, Reglement } from "@/pages
 import NotFound from "@/pages/NotFound";
 import Realisations from "@/pages/Realisations";
 
+const AdminApp = lazy(() => import("@/admin/AdminApp"));
+
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route element={<Suspense fallback={<div className="min-h-screen bg-slate-50" />}><AdminApp /></Suspense>} path="admin/*" />
         <Route element={<Layout />}>
           <Route element={<Home />} index />
           <Route element={<Formations />} path="formations" />

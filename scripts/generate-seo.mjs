@@ -13,7 +13,7 @@ const base = (/websiteUrl:\s*"([^"]+)"/.exec(site)?.[1] ?? "").replace(/\/$/, ""
 const sitemapPath = join(root, "public", "sitemap.xml");
 const robotsPath = join(root, "public", "robots.txt");
 
-const robots = ["User-agent: *", "Allow: /"];
+const robots = ["User-agent: *", "Allow: /", "Disallow: /admin"];
 
 if (live && base) {
   const courseSlugs = [...site.matchAll(/^\s*slug:\s*"([^"]+)"/gm)].map((m) => m[1]);

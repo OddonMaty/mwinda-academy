@@ -31,4 +31,4 @@ export const LEGAL = {
   hostUrl: "https://www.hostinger.com",
   developerName: "Sao Tech Agency",
   developerUrl: "https://www.saotechagency.com",
-} as const;
+};

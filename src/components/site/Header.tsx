@@ -13,7 +13,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
-import { NEXT_INTAKE, SITE } from "@/data/site";
+import { LIVE, SITE } from "@/data/site";
 
 export const NAV = [
   { label: "Accueil", to: "/" },
@@ -41,10 +41,10 @@ export function Header() {
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-2 text-xs sm:px-8">
           <p className="font-medium">
             Inscription ouverte • Brevet de formation certifié
-            {NEXT_INTAKE && (
+            {LIVE.nextIntake && (
               <>
                 {" "}
-                • Prochaine rentrée : <strong className="text-orange">{NEXT_INTAKE}</strong>
+                • Prochaine rentrée : <strong className="text-orange">{LIVE.nextIntake}</strong>
               </>
             )}
           </p>

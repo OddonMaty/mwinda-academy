@@ -1,3 +1,4 @@
+import { SmartImg } from "@/components/site/SmartImg";
 import { cn } from "@/lib/utils";
 
 export function Avatar({ name, src, className }: { name: string; src?: string; className?: string }) {
@@ -8,7 +9,7 @@ export function Avatar({ name, src, className }: { name: string; src?: string; c
     .map((word) => word[0]?.toUpperCase())
     .join("");
   return src ? (
-    <img alt={name} className={cn("size-12 shrink-0 rounded-full object-cover", className)} loading="lazy" src={src} />
+    <SmartImg alt={name} className={cn("size-12 shrink-0 rounded-full object-cover", className)} loading="lazy" src={src} />
   ) : (
     <span
       aria-hidden="true"

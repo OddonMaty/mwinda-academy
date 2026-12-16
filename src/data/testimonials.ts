@@ -24,6 +24,7 @@ const photoFiles = import.meta.glob("../assets/temoignages/*.{jpg,jpeg,png,webp,
 
 export function testimonialPhoto(file?: string) {
   if (!file) return undefined;
+  if (file.startsWith("db:")) return file;
   const key = Object.keys(photoFiles).find((k) => k.endsWith(`/${file}`));
   return key ? photoFiles[key] : undefined;
 }

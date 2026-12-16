@@ -335,7 +335,7 @@ export type CourseInfo = { duration?: string; schedule?: string; level?: string;
 export const COURSE_INFO: Record<string, CourseInfo> = {};
 
 /** Date de la prochaine rentrée (ex. "5 janvier 2027") : affichée dans la barre du haut si renseignée. */
-export const NEXT_INTAKE: string | null = null;
+export const LIVE: { nextIntake: string | null } = { nextIntake: null };
 
 /** Chiffres réels de l'Académie (ex. ["120+", "apprenants formés"]) : remplacent ceux de l'accueil si au moins 3 sont renseignés. */
 export const STATS: [string, string][] = [];
