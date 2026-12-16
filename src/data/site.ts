@@ -6,8 +6,8 @@ export const SITE = {
   phoneDisplay: "+243 842 264 653",
   phoneTel: "tel:+243842264653",
   whatsapp: "243842264653",
-  website: "www.mwindaglobal.cd",
-  websiteUrl: "https://www.mwindaglobal.cd",
+  website: "www.mwindaacademy.com",
+  websiteUrl: "https://www.mwindaacademy.com",
   email: "info@mwindaacademy.com",
   addressLines: ["Lubumbashi, quartier Kalubwe", "Avenue Dépôt, n° 25"],
   mapsUrl:
