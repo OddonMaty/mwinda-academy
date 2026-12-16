@@ -7,6 +7,7 @@ import { Cta } from "@/components/site/Cta";
 import { NewsCard } from "@/components/site/NewsCard";
 import { Gallery } from "@/components/site/Gallery";
 import { CourseCard } from "@/components/site/CourseCard";
+import { CountUp } from "@/components/site/CountUp";
 import { Photo } from "@/components/site/Photo";
 import { TestimonialsSection } from "@/components/site/TestimonialsSection";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -25,7 +26,7 @@ export default function Home() {
       <section className="relative bg-muted">
         <div className="absolute -left-28 top-20 size-80 rounded-full bg-orange/20 blur-3xl" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 py-8 sm:px-8 lg:grid-cols-[1.1fr_.9fr] lg:py-10">
-          <div className="max-w-2xl">
+          <div className="hero-stagger max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full bg-orange/15 px-3.5 py-2 text-[0.7rem] font-extrabold uppercase tracking-widest text-orange-dark">
               <span className="size-2 rounded-full bg-orange" />
               {SITE.holding} vous présente
@@ -61,7 +62,7 @@ export default function Home() {
             </ul>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[420px] lg:mr-0">
+          <div className="hero-photo relative mx-auto w-full max-w-[420px] lg:mr-0">
             <div className="absolute -right-6 -top-8 size-36 rounded-full border-[24px] border-orange/80" />
             <Photo
               alt="Un diplômé en toge, souriant, à la fin de sa formation"
@@ -70,7 +71,7 @@ export default function Home() {
               priority
               width={1100}
             />
-            <div className="absolute -bottom-6 -left-4 flex items-center gap-3 rounded-2xl bg-white p-4 shadow-[0_15px_45px_rgba(10,44,94,0.18)] sm:-left-12">
+            <div className="float-slow absolute -bottom-6 -left-4 flex items-center gap-3 rounded-2xl bg-white p-4 shadow-[0_15px_45px_rgba(10,44,94,0.18)] sm:-left-12">
               <span className="grid size-12 place-items-center rounded-xl bg-accent text-primary">
                 <Award className="size-6" />
               </span>
@@ -79,7 +80,7 @@ export default function Home() {
                 <p className="text-xs font-semibold text-muted-foreground">de formation</p>
               </div>
             </div>
-            <div className="absolute -top-2 right-0 rounded-2xl bg-orange p-4 text-white shadow-[0_15px_45px_rgba(247,148,29,0.4)] sm:-right-8">
+            <div className="float-slow-delay absolute -top-2 right-0 rounded-2xl bg-orange p-4 text-white shadow-[0_15px_45px_rgba(247,148,29,0.4)] sm:-right-8">
               <p className="text-[11px] font-extrabold uppercase tracking-widest text-white/90">Inscription ouverte</p>
               <p className="text-xl font-extrabold leading-none">En cours</p>
             </div>
@@ -100,7 +101,7 @@ export default function Home() {
               ]
           ).map(([value, label]) => (
             <div className="px-4 py-4 text-center lg:py-2" key={label}>
-              <p className="text-2xl font-extrabold tracking-tight text-primary sm:text-3xl">{value}</p>
+              <p className="text-2xl font-extrabold tracking-tight text-primary sm:text-3xl"><CountUp value={value} /></p>
               <p className="mt-1 text-sm text-muted-foreground">{label}</p>
             </div>
           ))}

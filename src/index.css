@@ -61,6 +61,11 @@
 }
 
 @layer base {
+  /* une grille sans colonnes précisées ne doit jamais dépasser de l'écran sur mobile */
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   * {
     @apply border-border outline-ring/50;
   }
@@ -128,8 +133,92 @@
   }
 }
 
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+  .reveal[data-reveal="left"] {
+    transform: translateX(-28px);
+  }
+  .reveal[data-reveal="right"] {
+    transform: translateX(28px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* Changement de page : fondu doux (aucun transform n'est conservé après l'animation) */
+  .page-enter {
+    animation: page-enter 0.45s ease-out backwards;
+  }
+  @keyframes page-enter {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+
+  /* Entrée en cascade des éléments d'un hero */
+  .hero-stagger > * {
+    animation: hero-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .hero-stagger > *:nth-child(2) { animation-delay: 80ms; }
+  .hero-stagger > *:nth-child(3) { animation-delay: 160ms; }
+  .hero-stagger > *:nth-child(4) { animation-delay: 240ms; }
+  .hero-stagger > *:nth-child(5) { animation-delay: 320ms; }
+  .hero-stagger > *:nth-child(6) { animation-delay: 400ms; }
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+  }
+
+  .hero-photo {
+    animation: hero-photo 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s backwards;
+  }
+  @keyframes hero-photo {
+    from {
+      opacity: 0;
+      transform: translateX(28px) scale(0.97);
+    }
+  }
+
+  .float-slow {
+    animation: float-slow 5s ease-in-out infinite;
+  }
+  .float-slow-delay {
+    animation: float-slow 6s ease-in-out 1.2s infinite;
+  }
+  @keyframes float-slow {
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+}
+
+/* Petits effets tactiles / survol */
+.press {
+  transition: transform 0.15s ease;
+}
+.press:active {
+  transform: scale(0.97);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* Cibles tactiles confortables sur mobile (liens du pied de page, fil d'Ariane, liens de cartes) */
+@media (max-width: 767px) {
+  footer a {
+    display: inline-block;
+    padding-block: 0.4rem;
+  }
+  nav[aria-label="Fil d’Ariane"] a {
+    display: inline-block;
+    padding-block: 0.45rem;
+  }
+  .tap-link {
+    padding-block: 0.6rem;
   }
 }

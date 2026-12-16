@@ -10,6 +10,7 @@ import Formations from "@/pages/Formations";
 import Home from "@/pages/Home";
 import Inscription from "@/pages/Inscription";
 import NotFound from "@/pages/NotFound";
+import Realisations from "@/pages/Realisations";
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
           <Route element={<Home />} index />
           <Route element={<Formations />} path="formations" />
           <Route element={<FormationDetail />} path="formations/:slug" />
+          <Route element={<Realisations />} path="realisations" />
           <Route element={<Actualites />} path="actualites" />
           <Route element={<ActualiteDetail />} path="actualites/:slug" />
           <Route element={<About />} path="a-propos" />

@@ -16,13 +16,18 @@ export function RevealOnScroll() {
     const targets: HTMLElement[] = [];
     const isGrid = (el: Element) => /\bgrid\b/.test(el.className.toString());
 
-    document.querySelectorAll<HTMLElement>("main > section").forEach((section) => {
+    document.querySelectorAll<HTMLElement>("main > div > section").forEach((section) => {
       const container = section.querySelector<HTMLElement>(":scope > div");
       if (!container) return;
       Array.from(container.children).forEach((child) => {
         if (!(child instanceof HTMLElement)) return;
         if (isGrid(child) && child.children.length > 1 && child.children.length <= 12) {
-          Array.from(child.children).forEach((item) => item instanceof HTMLElement && targets.push(item));
+          const twoColumns = child.children.length === 2 && /lg:grid-cols-/.test(child.className.toString());
+          Array.from(child.children).forEach((item, index) => {
+            if (!(item instanceof HTMLElement)) return;
+            if (twoColumns) item.dataset.reveal = index === 0 ? "left" : "right";
+            targets.push(item);
+          });
         } else {
           targets.push(child);
         }
@@ -40,6 +45,7 @@ export function RevealOnScroll() {
             window.setTimeout(() => {
               el.classList.remove("reveal", "is-visible");
               el.style.removeProperty("--reveal-delay");
+              delete el.dataset.reveal;
             }, 1200);
           }
         });
@@ -60,6 +66,7 @@ export function RevealOnScroll() {
       targets.forEach((el) => {
         el.classList.remove("reveal", "is-visible");
         el.style.removeProperty("--reveal-delay");
+        delete el.dataset.reveal;
       });
     };
   }, [pathname]);

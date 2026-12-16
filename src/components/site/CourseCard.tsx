@@ -53,7 +53,7 @@ export function CourseCard({ course }: { course: Course }) {
       <CardFooter className="justify-between border-t py-4">
         <span className="text-sm font-bold text-muted-foreground">Inscription ouverte</span>
         <Link
-          className="inline-flex items-center gap-1.5 text-sm font-extrabold text-primary hover:text-orange-dark"
+          className="tap-link inline-flex items-center gap-1.5 text-sm font-extrabold text-primary hover:text-orange-dark"
           to={`/formations/${course.slug}`}
         >
           Découvrir <ArrowRight className="size-4 transition group-hover:translate-x-1" />

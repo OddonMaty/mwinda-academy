@@ -32,7 +32,7 @@ export function NewsCard({ item, featured = false }: { item: NewsItem; featured?
           </Link>
         </h3>
         <p className="text-sm leading-6 text-muted-foreground">{item.excerpt}</p>
-        <Link className="mt-1 inline-flex items-center gap-1.5 text-sm font-extrabold text-primary hover:text-orange-dark" to={`/actualites/${item.slug}`}>
+        <Link className="tap-link mt-1 inline-flex items-center gap-1.5 text-sm font-extrabold text-primary hover:text-orange-dark" to={`/actualites/${item.slug}`}>
           Lire la suite <ArrowRight className="size-4 transition group-hover:translate-x-1" />
         </Link>
       </div>

@@ -18,7 +18,7 @@ export function PageHero({ kicker, title, text, photoId, crumbs, children }: Pag
     <section className="relative isolate overflow-hidden bg-navy text-white">
       <Photo alt="" className="absolute inset-0 -z-10" id={photoId} imgClassName="opacity-35" priority width={1800} />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy via-navy/90 to-navy/40" />
-      <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:py-14">
+      <div className="hero-stagger mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:py-14">
         <nav aria-label="Fil d’Ariane" className="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-white/70">
           {crumbs.map((crumb, index) => (
             <span className="flex items-center gap-1.5" key={crumb.label}>
