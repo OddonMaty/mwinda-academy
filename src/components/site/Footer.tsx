@@ -2,35 +2,9 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import logo from "@/assets/logo-mwinda-academy.png";
+import { SocialLinks } from "@/components/site/SocialLinks";
 import { ANALYTICS_ID } from "@/data/analytics";
 import { COURSES, SITE } from "@/data/site";
-
-function XIcon({ className }: { className?: string }) {
-  return (
-    <svg aria-hidden="true" className={className} fill="currentColor" viewBox="0 0 24 24">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-    </svg>
-  );
-}
-
-function InstagramIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      className={className}
-      fill="none"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth="1.8"
-      viewBox="0 0 24 24"
-    >
-      <rect height="18" rx="5" width="18" x="3" y="3" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.2" cy="6.8" fill="currentColor" r="0.6" />
-    </svg>
-  );
-}
 
 export function Footer() {
   return (
@@ -42,26 +16,7 @@ export function Footer() {
           </Link>
           <p className="mt-5 text-sm leading-6 text-white/65">{SITE.motto}</p>
           <p className="mt-3 text-xs text-white/45">Une marque de {SITE.holding}</p>
-          <div className="mt-5 flex gap-3">
-            <a
-              aria-label="Mwinda Global sur X"
-              className="grid size-10 place-items-center rounded-xl bg-white/10 transition hover:bg-orange"
-              href={SITE.twitter}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <XIcon className="size-4" />
-            </a>
-            <a
-              aria-label="Mwinda Global sur Instagram"
-              className="grid size-10 place-items-center rounded-xl bg-white/10 transition hover:bg-orange"
-              href={SITE.instagram}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <InstagramIcon className="size-4" />
-            </a>
-          </div>
+          <SocialLinks className="mt-5" />
         </div>
 
         <div>

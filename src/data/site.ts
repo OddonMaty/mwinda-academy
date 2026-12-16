@@ -19,6 +19,21 @@ export const SITE = {
   instagram: "https://www.instagram.com/mwindaglobalholding",
 };
 
+export type SocialKey = "x" | "facebook" | "instagram" | "linkedin" | "whatsapp" | "tiktok";
+
+/**
+ * RÉSEAUX SOCIAUX — l'icône d'un réseau n'apparaît dans le pied de page que lorsque son lien est renseigné.
+ * Coller simplement l'adresse de la page / de la chaîne dans `url`.
+ */
+export const SOCIALS: { key: SocialKey; label: string; url: string }[] = [
+  { key: "x", label: "X", url: SITE.twitter },
+  { key: "facebook", label: "Facebook", url: "" },
+  { key: "instagram", label: "Instagram", url: SITE.instagram },
+  { key: "linkedin", label: "LinkedIn", url: "" },
+  { key: "whatsapp", label: "Chaîne WhatsApp", url: "" },
+  { key: "tiktok", label: "TikTok", url: "" },
+];
+
 /** Photos libres de droits (Unsplash), appelées directement depuis les serveurs Unsplash. */
 export function localPhoto(id: string) {
   return `/photos/${id}.jpg`;
