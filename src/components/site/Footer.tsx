@@ -116,7 +116,7 @@ export function Footer() {
             © 2026 {SITE.name} — {SITE.holding} · RCCM CD/KNG/RCCM/26-B-01888 · ID.NAT 01-F4300N00001W · NIF A2623093F
           </p>
           <p>
-            Photos : Unsplash · Build by{" "}
+            Build by{" "}
             <a className="font-bold text-white/70 hover:text-orange" href="https://www.saotechagency.com" rel="noopener noreferrer" target="_blank">
               Sao Tech Agency
             </a>
