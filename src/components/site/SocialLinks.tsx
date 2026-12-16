@@ -29,25 +29,33 @@ function Icon({ name }: { name: SocialKey }) {
   );
 }
 
-/** Icônes des réseaux sociaux : seuls les réseaux dont le lien est renseigné (SOCIALS, src/data/site.ts) s'affichent. */
+/**
+ * Icônes des réseaux sociaux (pied de page). Toutes s'affichent ; un réseau devient cliquable
+ * dès que son lien est renseigné dans SOCIALS (src/data/site.ts).
+ */
 export function SocialLinks({ className = "" }: { className?: string }) {
-  const items = SOCIALS.filter((item) => item.url);
-  if (items.length === 0) return null;
+  const base = "grid size-9 place-items-center rounded-lg bg-white/10 transition";
   return (
     <div className={`flex flex-wrap gap-2 ${className}`}>
-      {items.map((item) => (
-        <a
-          aria-label={`Mwinda Academy sur ${item.label}`}
-          className="grid size-9 place-items-center rounded-lg bg-white/10 transition hover:-translate-y-0.5 hover:bg-orange"
-          href={item.url}
-          key={item.key}
-          rel="noopener noreferrer"
-          target="_blank"
-          title={item.label}
-        >
-          <Icon name={item.key} />
-        </a>
-      ))}
+      {SOCIALS.map((item) =>
+        item.url ? (
+          <a
+            aria-label={`Mwinda Academy sur ${item.label}`}
+            className={`${base} hover:-translate-y-0.5 hover:bg-orange`}
+            href={item.url}
+            key={item.key}
+            rel="noopener noreferrer"
+            target="_blank"
+            title={item.label}
+          >
+            <Icon name={item.key} />
+          </a>
+        ) : (
+          <span aria-hidden="true" className={`${base} cursor-default`} key={item.key} title={`${item.label} — bientôt`}>
+            <Icon name={item.key} />
+          </span>
+        ),
+      )}
     </div>
   );
 }

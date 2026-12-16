@@ -22,7 +22,7 @@ export const SITE = {
 export type SocialKey = "x" | "facebook" | "instagram" | "linkedin" | "whatsapp" | "tiktok";
 
 /**
- * RÉSEAUX SOCIAUX — l'icône d'un réseau n'apparaît dans le pied de page que lorsque son lien est renseigné.
+ * RÉSEAUX SOCIAUX — toutes les icônes s'affichent dans le pied de page ; un réseau devient cliquable dès que son lien est renseigné.
  * Coller simplement l'adresse de la page / de la chaîne dans `url`.
  */
 export const SOCIALS: { key: SocialKey; label: string; url: string }[] = [
