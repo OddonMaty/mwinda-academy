@@ -9,6 +9,7 @@ import FormationDetail from "@/pages/FormationDetail";
 import Formations from "@/pages/Formations";
 import Home from "@/pages/Home";
 import Inscription from "@/pages/Inscription";
+import { Conditions, Confidentialite, MentionsLegales, Reglement } from "@/pages/Legal";
 import NotFound from "@/pages/NotFound";
 import Realisations from "@/pages/Realisations";
 
@@ -26,6 +27,10 @@ export default function App() {
           <Route element={<About />} path="a-propos" />
           <Route element={<Inscription />} path="inscription" />
           <Route element={<Contact />} path="contact" />
+          <Route element={<MentionsLegales />} path="mentions-legales" />
+          <Route element={<Confidentialite />} path="confidentialite" />
+          <Route element={<Conditions />} path="conditions" />
+          <Route element={<Reglement />} path="reglement" />
           <Route element={<NotFound />} path="*" />
         </Route>
       </Routes>

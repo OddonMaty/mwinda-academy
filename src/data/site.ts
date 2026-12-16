@@ -8,6 +8,8 @@ export const SITE = {
   whatsapp: "243842264653",
   website: "www.mwindaacademy.com",
   websiteUrl: "https://www.mwindaacademy.com",
+  /** Passer à true quand www.mwindaacademy.com ouvre bien le site : active le plan du site et les adresses canoniques */
+  domainLive: false,
   email: "info@mwindaacademy.com",
   addressLines: ["Lubumbashi, quartier Kalubwe", "Avenue Dépôt, n° 25"],
   mapsUrl:

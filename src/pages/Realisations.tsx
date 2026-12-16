@@ -11,7 +11,7 @@ import { TeamSection } from "@/components/site/TeamSection";
 import { TestimonialsSection } from "@/components/site/TestimonialsSection";
 import { Button } from "@/components/ui/button";
 import { NEWS, sortedNews } from "@/data/news";
-import { ALUMNI, PROMOTIONS, alumniPhoto } from "@/data/realisations";
+import { ALUMNI, PARTNERS, PROMOTIONS, alumniPhoto, partnerLogo } from "@/data/realisations";
 import { ACADEMY_VALUES, COURSES, JOURNEY, PHOTOS, STATS } from "@/data/site";
 import { TRAINERS } from "@/data/team";
 import { usePageTitle } from "@/lib/usePageTitle";
@@ -193,6 +193,36 @@ export default function Realisations() {
       </section>
 
       <TeamSection />
+
+      {/* PARTENAIRES — visibles dès que la liste est remplie */}
+      {PARTNERS.length > 0 && (
+        <section className="border-y bg-white py-12">
+          <div className="mx-auto max-w-6xl px-5 text-center sm:px-8">
+            <p className="section-kicker">Ils nous font confiance</p>
+            <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
+              {PARTNERS.map((partner) => {
+                const logo = partnerLogo(partner.logo);
+                const content = logo ? (
+                  <img alt={partner.name} className="h-12 w-auto max-w-[9rem] object-contain grayscale transition hover:grayscale-0" loading="lazy" src={logo} />
+                ) : (
+                  <span className="text-lg font-extrabold text-navy/70">{partner.name}</span>
+                );
+                return (
+                  <li key={partner.name}>
+                    {partner.url ? (
+                      <a href={partner.url} rel="noopener noreferrer" target="_blank">
+                        {content}
+                      </a>
+                    ) : (
+                      content
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* ACTUALITÉS */}
       {NEWS.length > 0 && (

@@ -22,7 +22,14 @@ export type Promotion = {
   photo?: string; // nom du fichier dans src/assets/anciens/
 };
 
+export type Partner = {
+  name: string;
+  url?: string;
+  logo?: string; // nom du fichier dans src/assets/partenaires/
+};
+
 export const ALUMNI: Alumnus[] = [];
+export const PARTNERS: Partner[] = [];
 export const PROMOTIONS: Promotion[] = [];
 
 const files = import.meta.glob("../assets/anciens/*.{jpg,jpeg,png,webp,avif}", {
@@ -30,6 +37,18 @@ const files = import.meta.glob("../assets/anciens/*.{jpg,jpeg,png,webp,avif}", {
   query: "?url",
   import: "default",
 }) as Record<string, string>;
+
+const partnerFiles = import.meta.glob("../assets/partenaires/*.{jpg,jpeg,png,webp,avif,svg}", {
+  eager: true,
+  query: "?url",
+  import: "default",
+}) as Record<string, string>;
+
+export function partnerLogo(file?: string) {
+  if (!file) return undefined;
+  const key = Object.keys(partnerFiles).find((k) => k.endsWith(`/${file}`));
+  return key ? partnerFiles[key] : undefined;
+}
 
 export function alumniPhoto(file?: string) {
   if (!file) return undefined;

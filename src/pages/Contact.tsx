@@ -1,6 +1,7 @@
 import { usePageTitle } from "@/lib/usePageTitle";
 import { Globe, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 
+import { MapEmbed } from "@/components/site/MapEmbed";
 import { PageHero } from "@/components/site/PageHero";
 import { RegistrationForm } from "@/components/site/RegistrationForm";
 import { Button } from "@/components/ui/button";
@@ -109,13 +110,7 @@ export default function Contact() {
 
       <section className="px-5 pb-14 sm:px-8">
         <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl border">
-          <iframe
-            className="h-80 w-full border-0 sm:h-96"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            src={`https://www.google.com/maps?q=${encodeURIComponent("Avenue Dépôt 25, Kalubwe, Lubumbashi")}&output=embed`}
-            title="Plan d’accès à Mwinda Academy, Lubumbashi"
-          />
+          <MapEmbed />
         </div>
       </section>
     </>

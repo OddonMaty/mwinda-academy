@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 
 export default function NotFound() {
-  usePageTitle("Page introuvable");
+  usePageTitle("Page introuvable", undefined, { noindex: true });
   return (
     <section className="grid min-h-[60vh] place-items-center px-5 py-24 text-center">
       <div>

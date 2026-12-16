@@ -2,6 +2,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import logo from "@/assets/logo-mwinda-academy.png";
+import { ANALYTICS_ID } from "@/data/analytics";
 import { COURSES, SITE } from "@/data/site";
 
 function XIcon({ className }: { className?: string }) {
@@ -113,9 +114,22 @@ export function Footer() {
 
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-3 px-5 py-5 text-xs text-white/45 sm:px-8 lg:flex-row">
-          <p>
-            © 2026 {SITE.name} — {SITE.holding} · RCCM CD/KNG/RCCM/26-B-01888 · ID.NAT 01-F4300N00001W · NIF A2623093F
-          </p>
+          <div className="space-y-2">
+            <p>
+              © 2026 {SITE.name} — {SITE.holding} · RCCM CD/KNG/RCCM/26-B-01888 · ID.NAT 01-F4300N00001W · NIF A2623093F
+            </p>
+            <p className="flex flex-wrap gap-x-4 font-semibold text-white/65">
+              <Link className="hover:text-white" to="/mentions-legales">Mentions légales</Link>
+              <Link className="hover:text-white" to="/confidentialite">Confidentialité</Link>
+              <Link className="hover:text-white" to="/conditions">Conditions d’utilisation</Link>
+              <Link className="hover:text-white" to="/reglement">Règlement</Link>
+              {ANALYTICS_ID && (
+                <button className="hover:text-white" onClick={() => window.dispatchEvent(new Event("open-cookie-settings"))} type="button">
+                  Gérer les cookies
+                </button>
+              )}
+            </p>
+          </div>
           <p>
             Build by{" "}
             <a className="font-bold text-white/70 hover:text-orange" href="https://www.saotechagency.com" rel="noopener noreferrer" target="_blank">
