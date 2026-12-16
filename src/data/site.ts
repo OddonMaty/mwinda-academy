@@ -3,19 +3,16 @@ export const SITE = {
   holding: "Mwinda Global Holding SARL",
   tagline: "Apprendre • Se Former • Réussir",
   motto: "Former, inspirer et préparer les leaders de demain.",
-  phoneDisplay: "+243 991 658 112",
-  phoneTel: "tel:+243991658112",
-  whatsapp: "243991658112",
-  inscriptionPhoneDisplay: "+243 842 264 653",
-  inscriptionPhoneTel: "tel:+243842264653",
+  phoneDisplay: "+243 842 264 653",
+  phoneTel: "tel:+243842264653",
+  whatsapp: "243842264653",
   website: "www.mwindaglobal.cd",
   websiteUrl: "https://www.mwindaglobal.cd",
-  email: "info@mwindaglobal.cd",
+  email: "info@mwindaacademy.com",
   addressLines: ["Lubumbashi, quartier Kalubwe", "Avenue Dépôt, n° 25"],
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=" +
     encodeURIComponent("Avenue Dépôt 25, Kalubwe, Lubumbashi"),
-  inscription: "5 $",
   twitter: "https://x.com/MwindaGlobal",
   instagram: "https://www.instagram.com/mwindaglobalholding",
 };
@@ -236,7 +233,7 @@ export const COURSES: Course[] = [
     number: 8,
     title: "Agro-industriel",
     icon: "sprout",
-    photo: "",
+    photo: "1509099381441-ea3c0cf98b94",
     short: "Agriculture moderne, agro-business et transformation agroalimentaire.",
     intro:
       "Cette formation fait le lien entre la production agricole et l’entreprise : cultiver avec des méthodes modernes, faire de l’agriculture une activité rentable et transformer les produits.",
@@ -253,7 +250,7 @@ export const COURSES: Course[] = [
     number: 9,
     title: "Make-up",
     icon: "brush",
-    photo: "",
+    photo: "1758613653752-726b9e13311c",
     short: "Pose de perruque, maquillage simple et maquillage de mariée.",
     intro: "Une formation pratique aux métiers du maquillage et de la mise en beauté, pour le quotidien comme pour les grandes occasions.",
     items: [
@@ -269,7 +266,7 @@ export const COURSES: Course[] = [
     number: 10,
     title: "Esthétique",
     icon: "sparkles",
-    photo: "",
+    photo: "1693004923522-806dafe5a1a0",
     short: "Soins de beauté et de bien-être : formez-vous aux métiers de l’esthétique.",
     intro: "Formez-vous aux métiers de l’esthétique pour proposer des soins de beauté et de bien-être.",
     items: [
@@ -284,7 +281,7 @@ export const COURSES: Course[] = [
     number: 11,
     title: "Électricité",
     icon: "zap",
-    photo: "",
+    photo: "1621905251189-08b45d6a269e",
     short: "Installation et maintenance électrique : un métier technique très demandé.",
     intro: "Apprenez un métier technique très demandé : installer et entretenir des équipements électriques en toute sécurité.",
     items: [
@@ -333,7 +330,7 @@ export const WHY_US = [
   },
   {
     title: "Un accès simple",
-    text: `Inscription ouverte à ${SITE.inscription}, un dossier clair et un reçu numéroté pour chaque paiement.`,
+    text: "Une inscription ouverte à tous, un dossier clair et un reçu numéroté pour chaque paiement.",
   },
   {
     title: "Un suivi de chaque apprenant",
@@ -368,8 +365,8 @@ export const ENROLL_STEPS = [
   "Choisissez votre formation et prenez connaissance de sa durée, de ses objectifs et des conditions de participation.",
   "Retirez le formulaire d’inscription auprès du secrétariat ou envoyez votre demande depuis ce site.",
   "Remettez les pièces demandées pour votre dossier, qui est vérifié puis enregistré.",
-  "Réglez les frais auprès d’un agent autorisé ou par un canal officiel de l’Académie.",
-  "Recevez votre reçu numéroté et la confirmation de votre inscription.",
+  "Finalisez votre inscription auprès de l’Académie, qui vous remet un reçu pour tout paiement.",
+  "Recevez la confirmation de votre inscription.",
 ];
 
 export const ENROLL_DOCS = [
@@ -410,7 +407,7 @@ export const CAMPUS_RULES = [
 export const FAQS = [
   {
     q: "Comment m’inscrire à une formation ?",
-    a: `L’inscription est ouverte au prix de ${SITE.inscription}. Remplissez le formulaire d’inscription du site, appelez-nous ou écrivez-nous sur WhatsApp au ${SITE.phoneDisplay}, ou passez directement à notre adresse à Lubumbashi.`,
+    a: `L’inscription est ouverte. Remplissez le formulaire d’inscription du site, appelez-nous ou écrivez-nous sur WhatsApp au ${SITE.phoneDisplay}, ou passez directement à notre adresse à Lubumbashi.`,
   },
   {
     q: "Quelles formations proposez-vous ?",

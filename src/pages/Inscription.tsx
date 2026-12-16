@@ -11,7 +11,7 @@ import { ENROLL_DOCS, ENROLL_STEPS, PHOTOS, SITE } from "@/data/site";
 const steps = [
   { icon: ClipboardList, title: "Choisissez", text: "Sélectionnez le domaine de formation qui correspond à votre projet." },
   { icon: Phone, title: "Envoyez votre demande", text: "Remplissez le formulaire : votre demande nous parvient sur WhatsApp." },
-  { icon: UserCheck, title: "Finalisez", text: `Un conseiller vous répond pour confirmer votre inscription (${SITE.inscription}).` },
+  { icon: UserCheck, title: "Finalisez", text: `Un conseiller vous répond pour confirmer votre inscription.` },
 ];
 
 export default function Inscription() {
@@ -23,7 +23,7 @@ export default function Inscription() {
     <>
       <PageHero
         crumbs={[{ label: "Accueil", to: "/" }, { label: "Inscription" }]}
-        kicker={`Inscription ouverte · ${SITE.inscription}`}
+        kicker="Inscription ouverte"
         photoId={PHOTOS.throwCaps}
         text="Quelques informations suffisent pour réserver votre place."
         title="Rejoignez Mwinda Academy"
@@ -34,8 +34,8 @@ export default function Inscription() {
           <Card className="p-6 sm:p-9 lg:self-start">
             <CardContent className="px-0">
               <h2 className="text-2xl font-extrabold tracking-tight text-navy">Formulaire d’inscription</h2>
-              <p className="mb-7 mt-2 text-sm text-muted-foreground">Les champs sont simples : nom, téléphone et formation souhaitée. Vous préférez appeler ? Numéro d’inscription :{" "}
-                <a className="font-bold text-primary hover:underline" href={SITE.inscriptionPhoneTel}>{SITE.inscriptionPhoneDisplay}</a>.</p>
+              <p className="mb-7 mt-2 text-sm text-muted-foreground">Les champs sont simples : nom, téléphone et formation souhaitée. Vous préférez appeler ? Numéro d’inscription et WhatsApp :{" "}
+                <a className="font-bold text-primary hover:underline" href={SITE.phoneTel}>{SITE.phoneDisplay}</a>.</p>
               <RegistrationForm defaultFormation={defaultFormation} key={defaultFormation} mode="inscription" />
             </CardContent>
           </Card>

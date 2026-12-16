@@ -51,7 +51,7 @@ export function CourseCard({ course }: { course: Course }) {
         </ul>
       </CardContent>
       <CardFooter className="justify-between border-t py-4">
-        <span className="text-sm font-bold text-muted-foreground">Inscription : {SITE.inscription}</span>
+        <span className="text-sm font-bold text-muted-foreground">Inscription ouverte</span>
         <Link
           className="inline-flex items-center gap-1.5 text-sm font-extrabold text-primary hover:text-orange-dark"
           to={`/formations/${course.slug}`}

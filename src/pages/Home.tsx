@@ -52,7 +52,7 @@ export default function Home() {
               </Button>
             </div>
             <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-sm font-bold text-navy/80">
-              {["Brevet de formation certifié", "Formations pratiques", `Inscription à ${SITE.inscription}`].map((item) => (
+              {["Brevet de formation certifié", "Formations pratiques", "Inscription ouverte"].map((item) => (
                 <li className="flex items-center gap-2" key={item}>
                   <CheckCircle2 className="size-5 text-orange" />
                   {item}
@@ -81,7 +81,7 @@ export default function Home() {
             </div>
             <div className="absolute -top-2 right-0 rounded-2xl bg-orange p-4 text-white shadow-[0_15px_45px_rgba(247,148,29,0.4)] sm:-right-8">
               <p className="text-[11px] font-extrabold uppercase tracking-widest text-white/90">Inscription ouverte</p>
-              <p className="text-3xl font-extrabold leading-none">{SITE.inscription}</p>
+              <p className="text-xl font-extrabold leading-none">En cours</p>
             </div>
           </div>
         </div>
@@ -95,7 +95,7 @@ export default function Home() {
             : [
                 [String(COURSES.length), "filières de formation"],
                 ["Certifié", "brevet de formation"],
-                [SITE.inscription, "inscription ouverte"],
+                ["Ouvert", "inscription en cours"],
                 ["Lubumbashi", "quartier Kalubwe"],
               ]
           ).map(([value, label]) => (
@@ -291,7 +291,7 @@ export default function Home() {
             </ul>
             <Button asChild className="mt-9" size="lg" variant="cta">
               <Link to="/inscription">
-                Je m’inscris pour {SITE.inscription} <ArrowRight />
+                Je m’inscris <ArrowRight />
               </Link>
             </Button>
           </div>

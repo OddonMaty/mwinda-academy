@@ -29,13 +29,6 @@ export default function Contact() {
           <a className="hover:text-primary" href={SITE.phoneTel}>
             {SITE.phoneDisplay}
           </a>
-          <br />
-          <span className="text-sm font-semibold text-muted-foreground">
-            Inscriptions :{" "}
-            <a className="font-bold text-navy hover:text-primary" href={SITE.inscriptionPhoneTel}>
-              {SITE.inscriptionPhoneDisplay}
-            </a>
-          </span>
         </>
       ),
     },

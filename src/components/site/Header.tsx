@@ -39,7 +39,7 @@ export function Header() {
       <div className="bg-navy text-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-2 text-xs sm:px-8">
           <p className="font-medium">
-            Inscription ouverte : <strong className="text-orange">{SITE.inscription}</strong> • Brevet de formation certifié
+            Inscription ouverte • Brevet de formation certifié
             {NEXT_INTAKE && (
               <>
                 {" "}
@@ -131,7 +131,7 @@ export function Header() {
               </nav>
               <Button asChild className="mt-auto" size="lg" variant="cta">
                 <Link onClick={() => setOpen(false)} to="/inscription">
-                  S’inscrire • {SITE.inscription}
+                  S’inscrire
                 </Link>
               </Button>
             </SheetContent>

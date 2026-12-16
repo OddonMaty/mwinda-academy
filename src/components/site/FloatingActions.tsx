@@ -61,7 +61,7 @@ export function FloatingActions() {
             tabIndex={showBar ? 0 : -1}
             to="/inscription"
           >
-            S’inscrire • {SITE.inscription} <ArrowRight className="size-4" />
+            S’inscrire <ArrowRight className="size-4" />
           </Link>
         </div>
       </div>

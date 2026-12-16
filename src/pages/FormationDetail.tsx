@@ -45,7 +45,7 @@ export default function FormationDetail() {
         <div className="flex flex-col gap-3 sm:flex-row">
           <Button asChild size="lg" variant="cta">
             <Link state={{ formation: course.title }} to="/inscription">
-              S’inscrire • {SITE.inscription} <ArrowRight />
+              S’inscrire <ArrowRight />
             </Link>
           </Button>
           <Button asChild size="lg" variant="light">
@@ -148,7 +148,7 @@ export default function FormationDetail() {
                 <CardTitle className="!text-white">Inscription ouverte</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-4xl font-extrabold text-orange">{SITE.inscription}</p>
+                <p className="text-2xl font-extrabold text-orange">Rejoignez-nous</p>
                 <p className="mt-2 text-sm text-white/70">Brevet de formation certifié à l’issue du parcours.</p>
               </CardContent>
             </Card>

@@ -41,7 +41,7 @@ export default function Formations() {
         crumbs={[{ label: "Accueil", to: "/" }, { label: "Formations" }]}
         kicker="Nos formations"
         photoId={PHOTOS.workshop}
-        text={`${COURSES.length} filières, des parcours pratiques et un brevet de formation certifié. Inscription ouverte à ${SITE.inscription}.`}
+        text={`${COURSES.length} filières, des parcours pratiques et un brevet de formation certifié. Inscription ouverte.`}
         title="Choisissez la formation qui vous ressemble"
       />
       <section className="section-space">

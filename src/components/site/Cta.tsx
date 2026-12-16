@@ -12,7 +12,7 @@ export function Cta() {
         <div className="absolute -bottom-32 -right-16 size-72 rounded-full bg-orange/25" />
         <div className="relative mx-auto max-w-2xl">
           <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-orange">
-            Inscription ouverte · {SITE.inscription}
+            Inscription ouverte
           </p>
           <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.04em] sm:text-5xl">
             Prêt à bâtir votre avenir professionnel ?
