@@ -29,7 +29,7 @@ export default function Home() {
           <div className="hero-stagger max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full bg-orange/15 px-3.5 py-2 text-[0.7rem] font-extrabold uppercase tracking-widest text-orange-dark">
               <span className="size-2 rounded-full bg-orange" />
-              {SITE.holding} vous présente
+              {SITE.name} · Centre de formation professionnelle
             </span>
             <h1 className="mt-4 text-4xl font-extrabold leading-[1.05] tracking-[-0.05em] text-navy sm:text-5xl lg:text-[3.2rem]">
               Apprendre.
